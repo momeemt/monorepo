@@ -1,3 +1,5 @@
+import { mediaAllow, spotifyEmbed, webUrl } from '../lib/link-preview.ts';
+
 type EmbedFrameProps = {
   allow?: string;
   children?: never;
@@ -17,60 +19,8 @@ type SpotifyEmbedProps = {
   url?: string;
 };
 
-const spotifyTypes = new Set<SpotifyEmbedType>([
-  'album',
-  'artist',
-  'episode',
-  'playlist',
-  'show',
-  'track'
-]);
-
-const mediaAllow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
-
 function classNames(...values: Array<string | undefined>) {
   return values.filter(Boolean).join(' ');
-}
-
-function defaultSpotifyHeight(type: SpotifyEmbedType) {
-  return type === 'track' || type === 'episode' ? 152 : 352;
-}
-
-function spotifyEmbedDetails({
-  id,
-  type = 'track',
-  url
-}: Pick<SpotifyEmbedProps, 'id' | 'type' | 'url'>) {
-  if (id) {
-    return {
-      src: `https://open.spotify.com/embed/${type}/${encodeURIComponent(id)}`,
-      type
-    };
-  }
-
-  if (!url) {
-    throw new Error('SpotifyEmbed requires either id or url');
-  }
-
-  const parsed = new URL(url);
-
-  if (parsed.hostname !== 'open.spotify.com') {
-    throw new Error(`Unsupported Spotify URL: ${url}`);
-  }
-
-  const parts = parsed.pathname.split('/').filter(Boolean);
-  const [first, second, third] = parts;
-  const embedType = first === 'embed' ? second : first;
-  const embedId = first === 'embed' ? third : second;
-
-  if (!spotifyTypes.has(embedType as SpotifyEmbedType) || !embedId) {
-    throw new Error(`Unsupported Spotify URL: ${url}`);
-  }
-
-  return {
-    src: `https://open.spotify.com/embed/${embedType}/${encodeURIComponent(embedId)}`,
-    type: embedType as SpotifyEmbedType
-  };
 }
 
 export function EmbedFrame({
@@ -102,12 +52,13 @@ export function SpotifyEmbed({
   type = 'track',
   url
 }: SpotifyEmbedProps) {
-  const embed = spotifyEmbedDetails({ id, type, url });
+  const embed = spotifyEmbed(webUrl(id ? 'https://open.spotify.com/' + type + '/' + encodeURIComponent(id) : url));
+  if (!embed) throw new Error('SpotifyEmbed requires a supported Spotify URL or ID');
 
   return (
     <EmbedFrame
       className="spotifyEmbed"
-      height={height ?? defaultSpotifyHeight(embed.type)}
+      height={height ?? embed.height}
       src={embed.src}
       title={title}
     />

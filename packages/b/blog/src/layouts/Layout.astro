@@ -4,6 +4,7 @@ import criticalStyles from '../styles/critical.css?raw';
 import '../styles/base.css';
 import '../styles/article.css';
 import '../styles/contents.css';
+import '../styles/link-preview.css';
 import '../styles/post-list.css';
 import '../styles/post-metadata.css';
 import '../styles/article-header.css';
@@ -74,9 +75,22 @@ const rssUrl = new URL('/rss.xml', Astro.site ?? Astro.url).href;
       <slot />
       <script>
         import { setUpPostLists } from '../lib/post-list';
+        import { watchYouTubeEmbed } from '../lib/youtube-embed.ts';
         import { loadTweetWidgets } from '../lib/tweet-widgets.ts';
 
+        document.querySelectorAll('.youtubeEmbed').forEach(watchYouTubeEmbed);
+
         setUpPostLists();
+
+        document.querySelectorAll<HTMLImageElement>('.linkPreview img').forEach((image) => {
+          const removeImage = () => image.remove();
+
+          if (image.complete && image.naturalWidth === 0) {
+            removeImage();
+          } else {
+            image.addEventListener('error', removeImage, { once: true });
+          }
+        });
 
         loadTweetWidgets(document);
       </script>

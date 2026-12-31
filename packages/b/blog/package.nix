@@ -26,6 +26,7 @@ in
     nodejs = pkgs.nodejs_24;
 
     BLOG_SITE = lib.removeSuffix "/" site;
+    BLOG_LINK_PREVIEWS_OFFLINE = "1";
 
     npmBuildScript = "build";
 

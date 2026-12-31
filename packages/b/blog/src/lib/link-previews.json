@@ -1,0 +1,884 @@
+{
+  "https://2025.nixcon.org/": {
+    "image": "https://2025.nixcon.org/Screenshot.jpg",
+    "title": "NixCon 2025 - Switzerland",
+    "description": "Join us for NixCon 2025 in Rapperswil-Jona, Switzerland on September 5-7, 2025."
+  },
+  "https://2026.leapday.jp/": {
+    "image": "https://2026.leapday.jp/assets/og/thanks.jpg",
+    "title": "LEAP DAY 2026 | 若者の熱量から、未来に出会う2日間。| 沖縄の教育カンファレンス・フェス",
+    "description": "LEAP DAY 2026は終了しました。ご来場ありがとうございました。2日間のプログラムや登壇者、学生の活動をご覧いただけます。"
+  },
+  "https://alacritty.org/config-alacritty.html": {
+    "title": "Alacritty",
+    "description": ""
+  },
+  "https://amzn.asia/d/06ubFf2s": {
+    "title": "カメラはじめます! (サンクチュアリ出版) | こいしゆうか, 鈴木知子 |本 | 通販 | Amazon",
+    "description": "Amazonでこいしゆうか, 鈴木知子のカメラはじめます! (サンクチュアリ出版)。アマゾンならポイント還元本が多数。こいしゆうか, 鈴木知子作品ほか、お急ぎ便対象商品は当日お届けも可能。またカメラはじめます! (サンクチュアリ出版)もアマゾン配送商品なら通常配送無料。"
+  },
+  "https://amzn.asia/d/09cxmSd2": {
+    "title": "料理の科学大図鑑 【コンパクト版】 | スチュアート・ファリモンド, 辻静雄料理教育研究所, 熊谷 玲美, 渥美 興子 |本 | 通販 | Amazon",
+    "description": "Amazonでスチュアート・ファリモンド, 辻静雄料理教育研究所, 熊谷 玲美, 渥美 興子の料理の科学大図鑑 【コンパクト版】。アマゾンならポイント還元本が多数。スチュアート・ファリモンド, 辻静雄料理教育研究所, 熊谷 玲美, 渥美 興子作品ほか、お急ぎ便対象商品は当日お届けも可能。また料理の科学大図鑑 【コンパクト版】もアマゾン配送商品なら通常配送無料。"
+  },
+  "https://arxiv.org/abs/2611.25918v1": {
+    "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "title": "From Code Review Comments to Reuse in Production: An Industrial Study of Extracted Rules",
+    "description": "Much organization-specific code review knowledge remains embedded in comments on individual changes, and recent systems reuse it by turning those comments into rules a language model applies to later changes. Teams must then decide which rules to keep, and the evidence at hand is how often the system's later comments n"
+  },
+  "https://blog.cybozu.io/entry/2025/09/19/110000": {
+    "image": "https://ogimage.blog.st-hatena.com/8454420450104491317/6802888565212197628/1775542910",
+    "title": "サイボウズ・ラボユース夏合宿2025を開催しました - Cybozu Inside Out | サイボウズエンジニアのブログ",
+    "description": "こんにちは、サイボウズ・ラボの川合です。サイボウズ・ラボユースの一環で、2025 年 8 月に夏合宿を開催しました。その様子を紹介します。 ラボユース サイボウズ・ラボユースとは日本の若手エンジニアを発掘し、研究開発の機会を提供する制度です。ラボユース生が作りたいものをサイボウズ・ラボの社員がメンターとしてサポートし、開発機材や開発活動に応じた補助金、旅費の援助をします。開発物をオープンソースとして公開するという条件の元で著作権は開発者本人に帰属します（ここまでテンプレ）。 過去にどんな開発テーマがあるのか気になる方は、毎年 3 月頃に開催している成果発表会の記事がおすすめです。Inside …"
+  },
+  "https://blog.momee.mt/": {
+    "image": "https://blog.momee.mt/shigureni/smoking-girl.webp",
+    "title": "blog.momee.mt"
+  },
+  "https://blog.momee.mt/posts/nonregular-backreferences/": {
+    "image": "https://blog.momee.mt/og/nonregular-backreferences.png",
+    "title": "後方参照付き正規表現が表す言語は必ずしも正規言語ではない - blog.momee.mt",
+    "description": "正規表現という言い方もどうかと思う"
+  },
+  "https://blog.momee.mt/posts/perl-regex-np-hard/": {
+    "image": "https://blog.momee.mt/og/perl-regex-np-hard.png",
+    "title": "Ruby の正規表現も 3-SAT が解けるので NP-hard - blog.momee.mt",
+    "description": "マッチングが現実的な時間で終わるかどうかは、君の入力次第だ！"
+  },
+  "https://brew.sh/": {
+    "image": "https://brew.sh/assets/img/homebrew-social-card.png",
+    "title": "Homebrew"
+  },
+  "https://careers.playstation.com/ja/locations/tokyo/new-grads/internship": {
+    "image": "https://d25zu39ynyitwy.cloudfront.net/oms/4096/image/2025/4/A93NG_share/share.jpg",
+    "title": "新卒向けインターンシップ情報 | SIE東京",
+    "description": "SIE東京の新卒向けインターンシップ機会を探し、優れたプロダクト開発に携わる実践的な経験を得ましょう。"
+  },
+  "https://console.imageflux.jp/docs/image/conversion-parameters": null,
+  "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/": {
+    "image": "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/og.png?v=cd1ba19f8454ac06",
+    "title": "Cloudflare Tunnel",
+    "description": "How Cloudflare Tunnel works in Zero Trust networking."
+  },
+  "https://devenv.sh/": {
+    "title": "Your whole development environment, declared.",
+    "description": "Define packages, languages, services, tasks, secrets, and tooling once. Give every developer and CI the same fast, reproducible environment."
+  },
+  "https://difftastic.wilfred.me.uk/": {
+    "title": "Difftastic, a structural diff tool that understands syntax",
+    "description": "Difftastic, a structural diff tool that understands syntax"
+  },
+  "https://gihyo.jp/dp/ebook/2022/978-4-297-12730-5": {
+    "image": "https://image.gihyo.co.jp/assets/images/ogp/2022/978-4-297-12730-5.jpg",
+    "title": "zshの本 | Gihyo Digital Publishing … 技術評論社の電子書籍",
+    "description": "zshはBourne Shellをベースにtcshやkshの拡張機能を取り込んだUNIX系シェルの1つですが，“z”という文字が表しているようにまさに最後のシェルと呼ばれるにふさわしい高機能なシェルです。しかし，bashやtcshに比べて，情報が少ないといった側面もありました。本書では，zshの基本的な使い方からカスタマイズまでを実例を交えながら網羅的に紹介しています。本書を片手に，これまでbashで十分だ感じていた人もzshの奥深い世界を体験してみてはいかがでしょうか。"
+  },
+  "https://git-scm.com/": {
+    "title": "Git",
+    "description": ""
+  },
+  "https://github.com/alacritty/alacritty": {
+    "image": "https://repository-images.githubusercontent.com/51980455/c6857780-448b-11ea-95ed-00fdbc59eb0b",
+    "title": "GitHub - alacritty/alacritty: A cross-platform, OpenGL terminal emulator.",
+    "description": "A cross-platform, OpenGL terminal emulator. Contribute to alacritty/alacritty development by creating an account on GitHub."
+  },
+  "https://github.com/AshleyYakeley/NixVirt": {
+    "image": "https://opengraph.githubassets.com/70211b2c81cd833ee118ba1589e3cab8060bce85dbc718a17e6bd5ef7c1a2de7/AshleyYakeley/NixVirt",
+    "title": "GitHub - AshleyYakeley/NixVirt: LibVirt domain management for Nix",
+    "description": "LibVirt domain management for Nix. Contribute to AshleyYakeley/NixVirt development by creating an account on GitHub."
+  },
+  "https://github.com/BatteredBunny/brew-api": {
+    "image": "https://opengraph.githubassets.com/70ca6a557386dc71a8e727ac64de022f86cdfff5d8535ad5a888bb0e3d5f6775/BatteredBunny/brew-api",
+    "title": "GitHub - BatteredBunny/brew-api: Saved api outputs of https://formulae.brew.sh",
+    "description": "Saved api outputs of https://formulae.brew.sh. Contribute to BatteredBunny/brew-api development by creating an account on GitHub."
+  },
+  "https://github.com/BatteredBunny/brew-nix": {
+    "image": "https://opengraph.githubassets.com/906215347ed40e1a5244b90255353e3f4dfdaa21ebe5731d3a4ff63a7e7ac111/BatteredBunny/brew-nix",
+    "title": "GitHub - BatteredBunny/brew-nix: Experimental nix expression to package all MacOS casks from homebrew automatically",
+    "description": "Experimental nix expression to package all MacOS casks from homebrew automatically - BatteredBunny/brew-nix"
+  },
+  "https://github.com/brack-lang/transpiler": {
+    "image": "https://repository-images.githubusercontent.com/522788929/3dfedb42-38e4-44aa-a884-06c63cc541b0",
+    "title": "GitHub - brack-lang/brack: 🐦‍⬛ A bracket-based lightweight markup language that extends commands with WebAssembly",
+    "description": "🐦‍⬛ A bracket-based lightweight markup language that extends commands with WebAssembly - brack-lang/brack"
+  },
+  "https://github.com/brizzbuzz/opnix": {
+    "image": "https://opengraph.githubassets.com/f4ed0d6bf4cbaa7cb3068b0417da8f375966e86f3deb072a310295df9c02ef06/brizzbuzz/opnix",
+    "title": "GitHub - brizzbuzz/opnix: Agenix inspired tool enabling users to inject secrets from 1password into their Nix servers at build time",
+    "description": "Agenix inspired tool enabling users to inject secrets from 1password into their Nix servers at build time - brizzbuzz/opnix"
+  },
+  "https://github.com/cachix/git-hooks.nix": {
+    "image": "https://opengraph.githubassets.com/20386c78e16752e83e71e241d463c45b1610101e9589f45762265b17e8b67560/cachix/git-hooks.nix",
+    "title": "GitHub - cachix/git-hooks.nix: Seamless integration of https://pre-commit.com git hooks with Nix.",
+    "description": "Seamless integration of https://pre-commit.com git hooks with Nix. - cachix/git-hooks.nix"
+  },
+  "https://github.com/carlpett/terraform-provider-sops": {
+    "image": "https://opengraph.githubassets.com/22679c4399d84237b140990248016f363159aae3c771abed5cfd2c6076dd1527/carlpett/terraform-provider-sops",
+    "title": "GitHub - carlpett/terraform-provider-sops: A Terraform provider for reading Mozilla sops files",
+    "description": "A Terraform provider for reading Mozilla sops files - carlpett/terraform-provider-sops"
+  },
+  "https://github.com/hercules-ci/flake-parts": {
+    "image": "https://opengraph.githubassets.com/e1c3163f981207ec177930cc6c1e1597b3b52a2b7763f438c0ca751ed5e41079/hercules-ci/flake-parts",
+    "title": "GitHub - hercules-ci/flake-parts: ❄️ Simplify Nix Flakes with the module system",
+    "description": "❄️ Simplify Nix Flakes with the module system. Contribute to hercules-ci/flake-parts development by creating an account on GitHub."
+  },
+  "https://github.com/mathiasbynens/dotfiles": {
+    "image": "https://opengraph.githubassets.com/8a71c5872f2d38e3a1a9564b654d6b1ce990927659a7d8c45ba58d2e3c060864/mathiasbynens/dotfiles",
+    "title": "GitHub - mathiasbynens/dotfiles: :wrench: .files, including ~/.macos — sensible hacker defaults for macOS",
+    "description": ":wrench: .files, including ~/.macos — sensible hacker defaults for macOS - mathiasbynens/dotfiles"
+  },
+  "https://github.com/Mic92/sops-nix": {
+    "image": "https://opengraph.githubassets.com/ca2d7f73e2d0215357de5f3973e9ef0e73b0d6a9e7458733af08ec6e08b5d1c2/Mic92/sops-nix",
+    "title": "GitHub - Mic92/sops-nix: Atomic secret provisioning for NixOS based on sops",
+    "description": "Atomic secret provisioning for NixOS based on sops - Mic92/sops-nix"
+  },
+  "https://github.com/mock-up/mock-up": {
+    "image": "https://opengraph.githubassets.com/81138a7aa31793a8164cc5d0711fdda743bee1fa4944ec9df7302805ca42bea6/momeemt/mock-up",
+    "title": "GitHub - momeemt/mock-up: A framework for developing video editing software",
+    "description": "A framework for developing video editing software. Contribute to momeemt/mock-up development by creating an account on GitHub."
+  },
+  "https://github.com/mock-up/mock-up/tree/develop": {
+    "image": "https://opengraph.githubassets.com/81138a7aa31793a8164cc5d0711fdda743bee1fa4944ec9df7302805ca42bea6/momeemt/mock-up",
+    "title": "GitHub - momeemt/mock-up: A framework for developing video editing software",
+    "description": "A framework for developing video editing software. Contribute to momeemt/mock-up development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/Blackvas": {
+    "image": "https://opengraph.githubassets.com/dcf4830571a98820ee6a156598580a3efdc3e9659e8385dacf6f3027e1c8354d/momeemt/Blackvas",
+    "title": "GitHub - momeemt/Blackvas: HighCanvas is a library written in Nim that allows you to manipulate Canvas in an intuitive way.",
+    "description": "HighCanvas is a library written in Nim that allows you to manipulate Canvas in an intuitive way. - momeemt/Blackvas"
+  },
+  "https://github.com/momeemt/blog.momee.mt": {
+    "image": "https://opengraph.githubassets.com/5cbc2f9dbe0ed84d9bee54161b7b790a50f51c626a0affc4977d6611bde4fe11/momeemt/blog.momee.mt",
+    "title": "GitHub - momeemt/blog.momee.mt: my blog",
+    "description": "my blog. Contribute to momeemt/blog.momee.mt development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/brack": {
+    "image": "https://repository-images.githubusercontent.com/522788929/3dfedb42-38e4-44aa-a884-06c63cc541b0",
+    "title": "GitHub - brack-lang/brack: 🐦‍⬛ A bracket-based lightweight markup language that extends commands with WebAssembly",
+    "description": "🐦‍⬛ A bracket-based lightweight markup language that extends commands with WebAssembly - brack-lang/brack"
+  },
+  "https://github.com/momeemt/config": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "GitHub - momeemt/monorepo: Everything I own",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/.devcontainer/Dockerfile": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/.devcontainer/Dockerfile at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/.github/workflows/image.yaml": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/.github/workflows/image.yaml at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/k8s/nginx/deployment.yaml": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/k8s/nginx/deployment.yaml at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/flakes/hosts.nix": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/flakes/hosts.nix at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/flakes/lib/hosts.nix": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/flakes/lib/hosts.nix at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/flakes/templates.nix": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/flakes/templates.nix at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/home/example/default.nix": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/home/example/default.nix at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/hosts/uguisu/wallpapers.nix": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/hosts/uguisu/wallpapers.nix at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/lib/default.nix": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/lib/default.nix at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/lib/mkK8sWorker/default.nix": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/lib/mkK8sWorker/default.nix at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/modules/home/default.nix": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/modules/home/default.nix at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/modules/home/home/casks.nix": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/modules/home/home/casks.nix at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/modules/home/programs/wget/default.nix": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/modules/home/programs/wget/default.nix at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/modules/host/services/set-wallpapers/default.nix": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/modules/host/services/set-wallpapers/default.nix at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/modules/host/services/set-wallpapers/main.sh": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/modules/host/services/set-wallpapers/main.sh at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/modules/host/services/set-wallpapers/set.applescript": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/modules/host/services/set-wallpapers/set.applescript at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/overlays/brew-casks.nix": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/overlays/brew-casks.nix at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/overlays/packages.nix": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/overlays/packages.nix at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/profiles/hm/homebrew/default.nix": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/profiles/hm/homebrew/default.nix at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/profiles/hm/homebrew/install-homebrew.sh": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/profiles/hm/homebrew/install-homebrew.sh at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/profiles/hm/programs/alacritty/settings/hints.nix": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/profiles/hm/programs/alacritty/settings/hints.nix at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/profiles/hm/programs/alacritty/settings/terminal.nix": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/profiles/hm/programs/alacritty/settings/terminal.nix at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/profiles/hm/programs/alacritty/settings/window.nix": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/profiles/hm/programs/alacritty/settings/window.nix at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/profiles/hm/programs/difftastic/default.nix": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/profiles/hm/programs/difftastic/default.nix at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/profiles/hm/programs/git/default.nix": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/profiles/hm/programs/git/default.nix at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/profiles/hm/programs/shells/zsh/completions/_nr": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/profiles/hm/programs/shells/zsh/completions/_nr at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/profiles/hm/programs/shells/zsh/history/default.nix": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/profiles/hm/programs/shells/zsh/history/default.nix at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/profiles/hm/programs/ssh/default.nix": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/profiles/hm/programs/ssh/default.nix at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/profiles/hm/programs/tmux/default.nix": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/profiles/hm/programs/tmux/default.nix at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/profiles/hm/programs/tmux/tmux.conf": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/profiles/hm/programs/tmux/tmux.conf at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/profiles/hm/programs/vscode/default.nix": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/profiles/hm/programs/vscode/default.nix at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/profiles/hm/sops/default.nix": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/profiles/hm/sops/default.nix at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/profiles/hosts/environment/default.nix": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/profiles/hosts/environment/default.nix at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/profiles/hosts/services/aerospace/main.nix": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/profiles/hosts/services/aerospace/main.nix at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/profiles/hosts/services/aerospace/service.nix": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/profiles/hosts/services/aerospace/service.nix at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/profiles/hosts/services/openssh/default.nix": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/profiles/hosts/services/openssh/default.nix at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/profiles/nixvim/default.nix": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/profiles/nixvim/default.nix at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/profiles/nixvim/plugins/hop/default.nix": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/profiles/nixvim/plugins/hop/default.nix at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/profiles/nixvim/plugins/indent-blankline/default.nix": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/profiles/nixvim/plugins/indent-blankline/default.nix at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/profiles/nixvim/plugins/lsp/default.nix": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/profiles/nixvim/plugins/lsp/default.nix at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/profiles/nixvim/plugins/lsp/keymaps/default.nix": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/profiles/nixvim/plugins/lsp/keymaps/default.nix at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/profiles/nixvim/plugins/lsp/servers/nixd/default.nix": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/profiles/nixvim/plugins/lsp/servers/nixd/default.nix at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/profiles/nixvim/plugins/telescope/default.nix": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/profiles/nixvim/plugins/telescope/default.nix at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/profiles/nixvim/plugins/telescope/extensions/file_browser/default.nix": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/profiles/nixvim/plugins/telescope/extensions/file_browser/default.nix at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/profiles/sops/default.nix": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/profiles/sops/default.nix at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/nix/templates/rust/flake.nix": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/nix/templates/rust/flake.nix at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/terraform/cloudflare.tf": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/terraform/cloudflare.tf at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/terraform/github.tf": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/terraform/github.tf at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/config/blob/ef50a784a49fd04cc77a64e2122f7150a6328b56/terraform/sops.tf": {
+    "image": "https://repository-images.githubusercontent.com/634552209/1bcd5e91-f2e3-4ea5-b5d0-8450e450c330",
+    "title": "monorepo/terraform/sops.tf at ef50a784a49fd04cc77a64e2122f7150a6328b56 · momeemt/monorepo",
+    "description": "Everything I own. Contribute to momeemt/monorepo development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/minim": {
+    "image": "https://opengraph.githubassets.com/0dc100a59ace454e3cb0587a0a8778fe9cc456efe99800554c165ce063d5dc22/momeemt/minim",
+    "title": "GitHub - momeemt/minim: 泣き顔に見えて、可哀想...",
+    "description": "泣き顔に見えて、可哀想... Contribute to momeemt/minim development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/minimake": {
+    "image": "https://opengraph.githubassets.com/b7e3f9520e91d05b33e0f2f8c7e9d0dc42b325c1f5d408dd287cfdda2e9365e6/momeemt/minimake",
+    "title": "GitHub - momeemt/minimake",
+    "description": "Contribute to momeemt/minimake development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/nur-packages": {
+    "image": "https://opengraph.githubassets.com/0b247a3328b9347575ae1bb70b5675023c2a945d02339558a77958f035b782e0/momeemt/nur-packages",
+    "title": "GitHub - momeemt/nur-packages: My personal NUR repository",
+    "description": "My personal NUR repository. Contribute to momeemt/nur-packages development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/slides": {
+    "image": "https://opengraph.githubassets.com/29be6ac358d1b95bc1ab23f4ab17b1fa98a00d3f8aac9e75388d15653e356b87/momeemt/slides",
+    "title": "GitHub - momeemt/slides: My slide decks",
+    "description": "My slide decks. Contribute to momeemt/slides development by creating an account on GitHub."
+  },
+  "https://github.com/momeemt/tmux-nix": {
+    "image": "https://opengraph.githubassets.com/2f1a535efe38cd8bcf8d8d7b65f13bbef42219b38f903689b0f3828c949b115d/momeemt/tmux-nix",
+    "title": "GitHub - momeemt/tmux-nix: Configure tmux with Nix",
+    "description": "Configure tmux with Nix. Contribute to momeemt/tmux-nix development by creating an account on GitHub."
+  },
+  "https://github.com/nikitabobko/AeroSpace": {
+    "image": "https://opengraph.githubassets.com/fb55f0229d7c05487abc9b822d1dd4661b1bd74674e9527575f5bf0474e05106/nikitabobko/AeroSpace",
+    "title": "GitHub - nikitabobko/AeroSpace: AeroSpace is an i3-like tiling window manager for macOS",
+    "description": "AeroSpace is an i3-like tiling window manager for macOS - nikitabobko/AeroSpace"
+  },
+  "https://github.com/nix-community/home-manager": {
+    "image": "https://repository-images.githubusercontent.com/78938149/bd7773f5-21d0-4653-b380-d3476697dfc4",
+    "title": "GitHub - nix-community/home-manager: Manage a user environment using Nix [maintainer=@khaneliman, @rycee]",
+    "description": "Manage a user environment using Nix [maintainer=@khaneliman, @rycee] - nix-community/home-manager"
+  },
+  "https://github.com/nix-community/neovim-nightly-overlay": {
+    "image": "https://opengraph.githubassets.com/4ac4a788e2c86ea8321b58466fabe88f8ac3e629337f9d063f54b41e49e7eed2/nix-community/neovim-nightly-overlay",
+    "title": "GitHub - nix-community/neovim-nightly-overlay: [maintainer=@GaetanLepage, @willruggiano]",
+    "description": "[maintainer=@GaetanLepage, @willruggiano]. Contribute to nix-community/neovim-nightly-overlay development by creating an account on GitHub."
+  },
+  "https://github.com/nix-community/nix-init": {
+    "image": "https://repository-images.githubusercontent.com/590605980/09b50561-2bdc-4570-ae71-01c731a49af7",
+    "title": "GitHub - nix-community/nix-init: Generate Nix packages from URLs with hash prefetching, dependency inference, license detection, and more [maintainer=@figsoda]",
+    "description": "Generate Nix packages from URLs with hash prefetching, dependency inference, license detection, and more [maintainer=@figsoda] - nix-community/nix-init"
+  },
+  "https://github.com/nix-community/nixd": {
+    "image": "https://opengraph.githubassets.com/bb99313dd03d529cc1ce9e9aa640583f9320eab24076e580a3fa2ef1409c80f5/nix-community/nixd",
+    "title": "GitHub - nix-community/nixd: Nix language server, based on nix libraries [maintainer=@inclyc,@takeokunn,@Aleksanaa]",
+    "description": "Nix language server, based on nix libraries [maintainer=@inclyc,@takeokunn,@Aleksanaa] - nix-community/nixd"
+  },
+  "https://github.com/nix-community/nixos-vscode-server": {
+    "image": "https://opengraph.githubassets.com/daf75856f0a3067979fded4e655016832d75a371b27fc670697f8393664e71c7/nix-community/nixos-vscode-server",
+    "title": "GitHub - nix-community/nixos-vscode-server: Visual Studio Code Server support in NixOS",
+    "description": "Visual Studio Code Server support in NixOS. Contribute to nix-community/nixos-vscode-server development by creating an account on GitHub."
+  },
+  "https://github.com/nix-community/NixOS-WSL": {
+    "image": "https://opengraph.githubassets.com/2165fb00d51e49d0d252829528f3b941f2c217bb486613be9b793c193bff012b/nix-community/NixOS-WSL",
+    "title": "GitHub - nix-community/NixOS-WSL: NixOS on WSL [maintainer=@nzbr]",
+    "description": "NixOS on WSL [maintainer=@nzbr] . Contribute to nix-community/NixOS-WSL development by creating an account on GitHub."
+  },
+  "https://github.com/nix-community/nixvim": {
+    "image": "https://repository-images.githubusercontent.com/325421844/ecb73f47-cb89-4ee0-a0fd-9743c2f3569a",
+    "title": "GitHub - nix-community/nixvim: Configure Neovim with Nix! [maintainers=@GaetanLepage, @traxys, @mattsturgeon, @khaneliman]",
+    "description": "Configure Neovim with Nix! [maintainers=@GaetanLepage, @traxys, @mattsturgeon, @khaneliman] - nix-community/nixvim"
+  },
+  "https://github.com/nix-community/NUR": {
+    "image": "https://opengraph.githubassets.com/49bba2c933194146077527aead689eec0b33a2fdf5557baa0af93ffe0250cc19/nix-community/NUR",
+    "title": "GitHub - nix-community/NUR: Nix User Repository: User contributed nix packages [maintainer=@Pandapip1]",
+    "description": "Nix User Repository: User contributed nix packages [maintainer=@Pandapip1] - nix-community/NUR"
+  },
+  "https://github.com/nix-darwin/nix-darwin": {
+    "image": "https://opengraph.githubassets.com/4d758f7e400eafefb679a2e3168966f50667a6f4b832c81984f7e7312e9cca9d/nix-darwin/nix-darwin",
+    "title": "GitHub - nix-darwin/nix-darwin: Manage your macOS using Nix",
+    "description": "Manage your macOS using Nix. Contribute to nix-darwin/nix-darwin development by creating an account on GitHub."
+  },
+  "https://github.com/NixOS/nix/issues/5258": {
+    "image": "https://opengraph.githubassets.com/263b25bd3272ab5968fd80426efd0c9989e7426e0b153fac7260e5fe74bc87ba/NixOS/nix/issues/5258",
+    "title": "Install fails for aarch64 in docker · Issue #5258 · NixOS/nix",
+    "description": "Describe the bug I'm trying to build a https://github.com/NixOS/docker like container for aarch64 using buildx's qemu soft emulation support, but am always getting a failure message of error: while..."
+  },
+  "https://github.com/numtide/system-manager": {
+    "image": "https://repository-images.githubusercontent.com/617562687/73fa9c42-6e7d-4bf4-95b8-e86610fd246b",
+    "title": "GitHub - numtide/system-manager: Manage system config using nix on any distro",
+    "description": "Manage system config using nix on any distro. Contribute to numtide/system-manager development by creating an account on GitHub."
+  },
+  "https://github.com/numtide/treefmt-nix": {
+    "image": "https://opengraph.githubassets.com/abb52900ae83f57d53b8eb0abb1d710a89264af33949383ec8cc7b2041dc6f5c/numtide/treefmt-nix",
+    "title": "GitHub - numtide/treefmt-nix: treefmt nix configuration",
+    "description": "treefmt nix configuration. Contribute to numtide/treefmt-nix development by creating an account on GitHub."
+  },
+  "https://github.com/tmux/tmux/wiki": {
+    "image": "https://opengraph.githubassets.com/50f3e5e8aabe522f4a004870b21a8914c673c281f27dc762fdc9974b10b09c4f/tmux/tmux",
+    "title": "Home",
+    "description": "tmux source code. Contribute to tmux/tmux development by creating an account on GitHub."
+  },
+  "https://github.com/twpayne/chezmoi": {
+    "image": "https://repository-images.githubusercontent.com/157245200/fc59ce80-e12e-11e9-9c72-52e763c38139",
+    "title": "GitHub - twpayne/chezmoi: Manage your dotfiles across multiple diverse machines, securely.",
+    "description": "Manage your dotfiles across multiple diverse machines, securely. - twpayne/chezmoi"
+  },
+  "https://github.com/YaLTeR/niri": {
+    "image": "https://repository-images.githubusercontent.com/676934005/9bc07832-86af-440e-a3a2-9c704055218b",
+    "title": "GitHub - niri-wm/niri: A scrollable-tiling Wayland compositor.",
+    "description": "A scrollable-tiling Wayland compositor. Contribute to niri-wm/niri development by creating an account on GitHub."
+  },
+  "https://hypr.land/": null,
+  "https://icttoracon.net/archives/10329": {
+    "title": "「ICTトラブルシューティングコンテスト 2025」 二次予選結果 – ICTトラブルシューティングコンテスト",
+    "description": ""
+  },
+  "https://jr.mitou.org/projects/": {
+    "image": "https://jr.mitou.org/assets/img/projects/index.webp",
+    "title": "採択プロジェクト一覧 - 未踏ジュニア",
+    "description": "採択されたプロジェクトを年度別にまとめたページです。未踏ジュニアではこれまでに 145 件のプロジェクトを採択し、175 名のクリエータを支援してきました。"
+  },
+  "https://kakaku.com/item/K0001718487/": {
+    "title": "CANON EOS R6 Mark III RF24-105L IS USM レンズキット 価格比較 - 価格.com",
+    "description": "有効画素数最大約3250万画素フルサイズCMOSセンサーによる高画質や、すぐれたドライブ性能・AF性能を発揮するフルサイズミラーレスカメラ。CANON EOS R6 Mark III RF24-105L IS USM レンズキットの最安値を見つけよう！全国各地のお店の価格情報がリアルタイムにわかるのは価格.comならでは。製品レビューやクチコミもあります。"
+  },
+  "https://karabiner-elements.pqrs.org/": {
+    "image": "https://karabiner-elements.pqrs.org/images/logo.png",
+    "title": "Karabiner-Elements",
+    "description": "Karabiner-Elements A powerful and stable keyboard customizer for macOS. Download v17.0.0 Toggle Dropdown Download v17.0.0 For macOS 27 Golden Gate For macOS 26…"
+  },
+  "https://kernelvm.connpass.com/event/381371/": {
+    "image": "https://media.connpass.com/thumbs/4d/6a/4d6a27bd08602dde5f4c135d981d54fa.png",
+    "title": "Kernel/VM探検隊＠つくば No3 (2026/03/20 11:00〜)",
+    "description": "詳細な会場案内はログインして参加者向け情報を見てくれ！ # イベント概要 カーネルやVM、およびその他なんでもIT技術の話題ジャンルについて誰でも何でも発表してワイワイ盛り上がろうという会です。ジャンルの指定は特にありません。楽しければ何でもOK です。詳しい内容や、過去の発表については過去イベントを参照してください。 たとえばLinux・*BSD・Plan9・Windowsなどの各種OSのデベロッパー/ヘビーユーザー、セキュリティ界隈の方々、競技プログラミング方面や難読化プログラミングが趣味な方、VMMの研究者の方、社宅でBGP組みたい方、などなど様々な分野で御活躍中の方々に幅広..."
+  },
+  "https://kustomize.io/": {
+    "title": "Kustomize - Kubernetes native configuration management",
+    "description": ""
+  },
+  "https://man.openbsd.org/sshd_config.5": {
+    "title": "sshd_config(5) - OpenBSD manual pages",
+    "description": ""
+  },
+  "https://masawada.hatenablog.jp/entry/2022/09/09/234159": {
+    "image": "https://ogimage.blog.st-hatena.com/13208692334729892152/4207112889916676995/1662734558",
+    "title": "デスクトップ環境をdisposableに保つ - あんパン",
+    "description": "もう5年以上続けている取り組みのひとつにデスクトップ環境をdisposableに保つというのがある。いつでも何があっても即座に環境を捨てて作り直せるようにするということ。EC2やVPSのインスタンスに対してAnsibleでプロビジョニングできる状態にしておけば即座に新しいホストを立てて古いホストを捨てられる、そんな状態を目指すということ。具体的には以下のようなことを心がけている。 書類のマスターデータを端末上に置かない デスクトップ環境をdisposableに保つ第一歩は、とにかく手元になんらかのデータのマスターを置かないことにつきる。端末上にマスターデータを置いていると当然新しい環境を用意す…"
+  },
+  "https://nix-community.github.io/home-manager/": {
+    "title": "Preface - Home Manager Manual",
+    "description": ""
+  },
+  "https://nix-community.github.io/home-manager/options.xhtml": {
+    "title": "Redirecting...",
+    "description": ""
+  },
+  "https://nix-ja.connpass.com/event/386857/": {
+    "image": "https://connpass.com/static/85329f1/img/468_468.png",
+    "title": "Nix meetup #5 ミニ (2026/04/20 19:00〜)",
+    "description": "# Nix meetup #5 [Nix日本語コミュニティ] 純粋関数型パッケージマネージャー Nix 及び NixOS を始めとするそのエコシステムに関するオフラインの勉強会です。 短い時間で最大限に交流するため、参加者の自己紹介に「ポジションペーパー」を利用しています。 イベント開始前に記入しておいてください。 ※ 共有される前提の資料なので、公開されて困る個人情報は書かないでください ## トーク 本会では参加者による発表を歓迎しています。テーマはNixに関することであれば何でも自由に発表できます。今回は1人の発表が10分以内となります。 * Nixを使いはじめた経..."
+  },
+  "https://nix.dev/manual/nix/2.18/command-ref/new-cli/nix3-flake-init": {
+    "title": "nix flake init - Nix Reference Manual",
+    "description": ""
+  },
+  "https://nixos.org/": {
+    "image": "https://nixos.org/index.webp",
+    "title": "Nix & NixOS | Reproducible builds and deployments",
+    "description": "Nix is a tool that takes a unique approach to package management and system configuration. Learn how to make reproducible, declarative and reliable systems."
+  },
+  "https://nixos.org/manual/nixos/stable/": {
+    "title": "NixOS Manual",
+    "description": ""
+  },
+  "https://nixos.wiki/wiki/Libvirt": null,
+  "https://nixos.wiki/wiki/NixOS_modules": null,
+  "https://note.com/momeemt/n/n00013ef0dafc": {
+    "image": "https://assets.st-note.com/production/uploads/images/343570262/profile_4a4fadf51990c7a49a6408e7e134953f.jpeg?fit=bounds&format=jpeg&quality=85&width=330",
+    "title": "2020.05.24｜Mutsuha Asada",
+    "description": "端的に書き下すと未踏ジュニアに応募していましたが、不採択でした. まだ具体的な理由や、もっとこうすれば良かった、などを冷静に分析できる精神状態ではないのですが、時間が経つにつれて悔しさを忘れてしまうのは嫌なので、書き残します. また、提案したプロジェクトの詳細については今後も取り組み、コンテストに応募する事も考えているので触れません. さて、未踏ジュニアに応募したのは去年と今年で2回です. 去年は1人で、書類審査段階で落ち、今年は友人と2人で提案し、面接までは進む事ができました. しかし、チーム開発において2人で作るものがきちんと共有されているか、などの観点でプロジェクトを進める上で"
+  },
+  "https://note.com/momeemt/n/nb26b7a550614": {
+    "image": "https://assets.st-note.com/production/uploads/images/54614517/picture_pc_8d70bf81690c08847edb2d458eeaf221.png",
+    "title": "セキュリティ・キャンプ 2021 応募課題 公開｜Mutsuha Asada",
+    "description": "セキュリティ・キャンプ 2021 Y-I 自作OSゼミの選考を通過しました。SecHack365 '20 er がたくさん通っていて嬉しかったです。 課題を晒すのが流行っているようなので私も便乗して公開します。 低レイヤについては勉強し始めたばかりなので割とめちゃくちゃなことを言っているかもしれません。 動機 応募課題 「OS自作ゼミ」の応募課題は、3問の共通課題と、3問の選択課題から成ります。共通課題は当ゼミに応募する方は全員回答してください。選択課題は、後で示す通りに回答してください。回答は、ソースコードを除いて全体が2,000字に収まるようにしてください。英数字や記号、"
+  },
+  "https://note.com/teramotodaiki/n/n148d35899016": {
+    "image": "https://assets.st-note.com/production/uploads/images/1287904/profile_9dafb9280d9c10f6c96824216c835b9d.jpeg?fit=bounds&format=jpeg&quality=85&width=330",
+    "title": "提案書を読んでもったいないと思った部分を紹介します。採択はぶっちゃけ運です。｜Daiki Teramoto",
+    "description": "未踏ジュニアメンターの寺本です。今年もたくさんのご応募をいただきまして、ありがとうございます。 今年は丸三日ほどかけて、全 115 件の提案に目を通しました。測ってみたら大体一件あたり 15~30 分ほどかかっていたので、それなりにちゃんと読んでいます。自分の知らないテーマが来るとググって調べたり、提案者のポートフォリオサイトを覗いたり、既存のものがあるか独自に調べたりもしているため、新鮮な知識が得られるのはありがたいです。 未踏ジュニアの審査は各メンターが採択を決定する権利を持っているので、百点満点のテストのような減点法とは対照的に、ひとつの特徴がズバ抜けて秀でている（とメンター"
+  },
+  "https://open.spotify.com/embed/playlist/0mPvrZABJggoap1Yvdzsq2?utm_source=generator": null,
+  "https://open.spotify.com/embed/playlist/4hQvZuxWAWgcxqpVnCREH1?utm_source=generator": null,
+  "https://open.spotify.com/embed/playlist/6VlkWKcYrpC7VinsblEaz6?utm_source=generator": null,
+  "https://open.spotify.com/embed/playlist/6YYA308yvzq1uClWp76v3H?utm_source=generator": null,
+  "https://open.spotify.com/intl-ja/track/0OcP0ZD8f5paG9taHQNspu?si=9579611ed7424db9": {
+    "image": "https://i.scdn.co/image/ab67616d0000b273c247a2d13d3c3e185d5b8ece",
+    "title": "Southern Skies"
+  },
+  "https://open.spotify.com/intl-ja/track/1FOQ0cRk9fqGVYq5Ubq9oX?si=1ee1346f3dfe452b": {
+    "image": "https://i.scdn.co/image/ab67616d0000b273b944a39cbd203699eac3b0e4",
+    "title": "♡桃色片想い♡"
+  },
+  "https://open.spotify.com/intl-ja/track/1mkL4IjxvqX9vnC7gv2NX3?si=1f46d93bbe3b4813": {
+    "image": "https://i.scdn.co/image/ab67616d0000b273f9783bb2f34124dc2cd15f40",
+    "title": "春の嵐"
+  },
+  "https://open.spotify.com/intl-ja/track/1NidKwDq23X0qyDVHOu2Hm?si=23b5d03214f74e0e": {
+    "image": "https://i.scdn.co/image/ab67616d0000b27358d1de24fa8a2b26a4065303",
+    "title": "車窓より"
+  },
+  "https://open.spotify.com/intl-ja/track/2EmXvk27eHISah7kelKVEg?si=28f1bd393c764bf3": {
+    "image": "https://i.scdn.co/image/ab67616d0000b2734a6582ead45a2c502cb8bd64",
+    "title": "キューにストップできません！"
+  },
+  "https://open.spotify.com/intl-ja/track/3tBL7IAgtxqzN7WRiz7mGs?si=1b79b3316a8a4571": {
+    "image": "https://i.scdn.co/image/ab67616d0000b2735f623a358d82107428af73f3",
+    "title": "寝ても覚めても"
+  },
+  "https://open.spotify.com/intl-ja/track/3YnadMTwDJrCfXAlC8WSZ4?si=68ae0f0229754717": {
+    "image": "https://i.scdn.co/image/ab67616d0000b273315cbd1e671be51c33e897eb",
+    "title": "88"
+  },
+  "https://open.spotify.com/intl-ja/track/4OWeIeOF3uOdcjr8mVvrNO?si=9e623d0cc0c54f94": {
+    "image": "https://i.scdn.co/image/ab67616d0000b2733f0f8b203d64eda982c69ce0",
+    "title": "nameless"
+  },
+  "https://open.spotify.com/intl-ja/track/4Q3jOwOgVpxe7IIFJL9ubS?si=015c0f381dc040f6": {
+    "image": "https://i.scdn.co/image/ab67616d0000b273582bc7094aa2f205b69f6961",
+    "title": "東京ミシュラン24時"
+  },
+  "https://open.spotify.com/intl-ja/track/5AuUjjHSBDfFQCHV0WT4GV?si=d13dbbefdbdf4d43": {
+    "image": "https://i.scdn.co/image/ab67616d0000b27390fe6d9062d65c4931389483",
+    "title": "君と暮らせても"
+  },
+  "https://open.spotify.com/intl-ja/track/6HAif7KqtoFkg00gcfWLKP?si=6938784cd9d049b3": {
+    "image": "https://i.scdn.co/image/ab67616d0000b273ca8dbd7da8e5fbd3adefa7ac",
+    "title": "旅するギター"
+  },
+  "https://open.spotify.com/playlist/27KZ1nZP26uBkK6WcMF8w9?si=a7923c9b06ce4e87": {
+    "image": "https://mosaic.scdn.co/640/ab67616d00001e0230a1c6b589add4de9d1c516dab67616d00001e0243a09b32b61926ce005e9213ab67616d00001e0258d1de24fa8a2b26a4065303ab67616d00001e02614782488567c247e340603c",
+    "title": "Mutsuha Asada 2025"
+  },
+  "https://open.spotify.com/track/1K5AEgsKh7pcjjWh7vxgxT?si=Q2zQ0tZfQoy2y2ArFaALog": null,
+  "https://open.spotify.com/track/3Zz4uX7GXVtCO5dgxqDrWT?si=bNwDU_QbTeON4zGomkCpXw": null,
+  "https://open.spotify.com/track/57gtyoPqzMxDv8asqnAPoU?si=gw7OMN-ASlKSSmisn783Fw%25E3%2581%2584%25E3%2581%258D%25E3%2581%25AA%25E3%2582%258A%25E3%2582%25B5%25E3%2583%2593%25E3%2581%258B%25E3%2582%2589": null,
+  "https://qiita.com/momeemt": {
+    "image": "https://cdn.qiita.com/assets/qiita-ogp-3b6fcfdd74755a85107071ffc3155898.png",
+    "title": "@momeemt's My Page - Qiita",
+    "description": "Computer Science B4"
+  },
+  "https://qiita.com/yugui/items/e71d3d0b3d654a110188": {
+    "image": "https://qiita-user-contents.imgix.net/https%3A%2F%2Fqiita-user-contents.imgix.net%2Fhttps%253A%252F%252Fcdn.qiita.com%252Fassets%252Fpublic%252Farticle-ogp-background-afbab5eb44e0b055cce1258705637a91.png%3Fixlib%3Drb-4.1.1%26w%3D1200%26blend64%3DaHR0cHM6Ly9xaWl0YS11c2VyLXByb2ZpbGUtaW1hZ2VzLmltZ2l4Lm5ldC9odHRwcyUzQSUyRiUyRnFpaXRhLWltYWdlLXN0b3JlLnMzLmFwLW5vcnRoZWFzdC0xLmFtYXpvbmF3cy5jb20lMkYwJTJGMTgwNiUyRnByb2ZpbGUtaW1hZ2VzJTJGMTY3NTQyOTA1Nz9peGxpYj1yYi00LjEuMSZhcj0xJTNBMSZmaXQ9Y3JvcCZtYXNrPWVsbGlwc2UmYmc9RkZGRkZGJmZtPXBuZzMyJnM9NGI5ODdiYTUwNjE2MmNhZGM4NDNhOTRiYjc5OGVjYzA%26blend-x%3D120%26blend-y%3D467%26blend-w%3D82%26blend-h%3D82%26blend-mode%3Dnormal%26s%3D0b8234d0f7458b431d6a9f1ca31687fb?ixlib=rb-4.1.1&w=1200&fm=jpg&mark64=aHR0cHM6Ly9xaWl0YS11c2VyLWNvbnRlbnRzLmltZ2l4Lm5ldC9-dGV4dD9peGxpYj1yYi00LjEuMSZ3PTk2MCZoPTMyNCZ0eHQ9Y2dvJUUzJTgyJTkyJUU0JUJEJUJGJUUzJTgxJUEzJUUzJTgxJTlGQyVFMyU4MSVBOEdvJUUzJTgxJUFFJUUzJTgzJUFBJUUzJTgzJUIzJUUzJTgyJUFGJUUzJTgxJUFFJUU4JUEzJThGJUU1JTgxJUI0JTIwJTI4MSUyOSZ0eHQtYWxpZ249bGVmdCUyQ3RvcCZ0eHQtY29sb3I9JTIzMUUyMTIxJnR4dC1mb250PUhpcmFnaW5vJTIwU2FucyUyMFc2JnR4dC1zaXplPTU2JnR4dC1wYWQ9MCZzPWJlYjM1NzlmNjc5NTdmMGYwZDVlNzc1NGIyOTE4OWM1&mark-x=120&mark-y=112&blend64=aHR0cHM6Ly9xaWl0YS11c2VyLWNvbnRlbnRzLmltZ2l4Lm5ldC9-dGV4dD9peGxpYj1yYi00LjEuMSZ3PTgzOCZoPTU4JnR4dD0lNDB5dWd1aSZ0eHQtY29sb3I9JTIzMUUyMTIxJnR4dC1mb250PUhpcmFnaW5vJTIwU2FucyUyMFc2JnR4dC1zaXplPTM2JnR4dC1wYWQ9MCZzPWRhMjk0M2QzZTY1ZWVkNGI2NjhiNDZiZmYyNTJiMTJl&blend-x=242&blend-y=480&blend-w=838&blend-h=46&blend-fit=crop&blend-crop=left%2Cbottom&blend-mode=normal&s=1edee2fefed9c3da1eaea7d9554bfcf3",
+    "title": "cgoを使ったCとGoのリンクの裏側 (1) - Qiita",
+    "description": "cgoを用いるとCのライブラリをGoバイナリにリンクしたり、Goパッケージの一部をCで書いたりできる。更にGo 1.5以降では、GoのパッケージをC用の静的ライブラリまたは動的ライブラリにまとめておいて、Cからリンクすることもできる。 これらの機能はすべてgo buildコ..."
+  },
+  "https://r9y9.github.io/blog/2014/03/22/cgo-tips/": {
+    "image": "https://r9y9.github.io/media/icon_hu71488a41e9448d472219f1cc71ecc0ad_259818_512x512_fill_lanczos_center_3.png",
+    "title": "cgo の基本的な使い方とポインタ周りのTips (Go v1.2) | LESS IS MORE",
+    "description": "https://golang.org/cmd/cgo/"
+  },
+  "https://registry.terraform.io/providers/cloudflare/cloudflare": {
+    "title": "Terraform Registry",
+    "description": ""
+  },
+  "https://registry.terraform.io/providers/integrations/github/latest": {
+    "title": "Terraform Registry",
+    "description": ""
+  },
+  "https://reproducible-builds.org/": {
+    "image": "https://reproducible-builds.org/images/logos/rb-logo-only.png",
+    "title": "Reproducible Builds",
+    "description": "Reproducible builds are a set of software development practices that create an independently-verifiable path from source to binary code."
+  },
+  "https://speakerdeck.com/ichi_h3/nixos-plus-kubernetesdegou-zhu-suruzi-zhai-sabanosubete": {
+    "image": "https://files.speakerdeck.com/presentations/7f25e2a82a9740b9b39c85c5614b92f0/slide_0.jpg?36941570",
+    "title": "NixOS + Kubernetesで構築する自宅サーバーのすべて"
+  },
+  "https://speakerdeck.com/misumisumi/tuo-xie-sinai-xuan-yan-de-masinhuan-jing-gou-zhu": {
+    "image": "https://files.speakerdeck.com/presentations/911414cbfe594116af4b336016d4e669/slide_0.jpg?34349087",
+    "title": "妥協しない！ 宣言的マシン環境構築",
+    "description": "nixを用いた宣言的デスクトップマシン環境構築のTips"
+  },
+  "https://speakerdeck.com/momeemt/reproducible-containers-asplos20": {
+    "image": "https://files.speakerdeck.com/presentations/2b925a087ff140dfb067d075556b647a/slide_0.jpg?37300809",
+    "title": "Reproducible Containers (ASPLOS'20)",
+    "description": "ゼミ資料 浅田睦葉 20251110"
+  },
+  "https://speakerdeck.com/momeemt/tmux-nixnoshi-zhuang-wotong-sitexue-bunixosmoziyuru": {
+    "image": "https://files.speakerdeck.com/presentations/81281f639a814488b3e925fb5a0b6dd4/slide_0.jpg?35205611",
+    "title": "❄️ tmux-nixの実装を通して学ぶNixOSモジュール",
+    "description": "Nix meetup #3 大阪"
+  },
+  "https://sunilpai.dev/posts/the-senior-engineer-death-spiral/": {
+    "image": "https://sunilpai.dev/og-image/the-senior-engineer-death-spiral.png",
+    "title": "the senior engineer death spiral",
+    "description": "on proving yourself, burning out, and being a good teammate"
+  },
+  "https://talks.nixcon.org/nixcon-2025/talk/WUFEPF/": {
+    "image": "https://talks.nixcon.org/nixcon-2025/talk/WUFEPF/og-image",
+    "title": "Applying Graph2Diff neural repair to build errors in nixpkgs NixCon 2025",
+    "description": "This talk is a progress report on my senior thesis, not a finished case study. Build failures drain CI and human resources, and nixpkgs exacerbates the challenge due to its mix of languages and build systems. [BuildMedic](https://ieeexplore.ieee.org/document/8330201) (SANER, 2018) addresses dependency issues in Maven, "
+  },
+  "https://techblog.lycorp.co.jp/ja/20250220b": {
+    "image": "https://techblog.lycorp.co.jp/static/73bc5d0b23212043c74a3ff97bc74ae4/7d66e/6d9e7e885f1246d99c93f71bb4071f60.png",
+    "title": "FractalDB：内製分散DBaaSに対する最適化ヒント句の実装（インターンレポート）",
+    "description": "はじめにこんにちは。筑波大学情報学群情報科学類3年の浅田睦葉と申します。私は2024年9月に行われた8日間のサマーインターンシップで、内製分散データベースシステム FractalDB の開発業務に参加..."
+  },
+  "https://thr3a.hatenablog.com/entry/20180718/1531920275": {
+    "image": "https://ogimage.blog.st-hatena.com/11696248318757044978/10257846132602417165/1532484115",
+    "title": "H.264対応のffmpegをLinux環境でビルドする - 動かざることバグの如し",
+    "description": "FFmpegは言わずとしれた動画音声変換用アプリケーションだが、ビルドが結構煩雑である。 ビルド済みのバイナリダウンロードしてそれつかえばええやんって話だが、ライセンス的な関係上、H.264のコーデックを使いたい場合は自分でビルドしなければならない ってことでビルドメモ 環境 CentOS Ubuntu FFmpeg 4.0 まずはH.264に必要なライブラリのビルドから yasmのビルド/インストール wget http://www.tortall.net/projects/yasm/releases/yasm-1.3.0.tar.gz tar xvfz yasm-1.3.0.tar.gz …"
+  },
+  "https://twitter.com/sundaemayclub": {
+    "image": "https://pbs.twimg.com/profile_images/1673671740252102657/EyP7nYO0_400x400.jpg",
+    "title": "Sundae May Club (@SundaeMayClub) on X",
+    "description": "長崎発、3人組ウルトラスーパーポップバンド！ Vo&Gt. 浦小雪 Gt. みやはら Dr. ヒロト 4月22日メジャー1st AL『なみなみならぬ』、9月2日「爆音モノローグ」リリース！"
+  },
+  "https://twitter.com/TinyYawn": {
+    "image": "https://pbs.twimg.com/profile_images/2034224544291123200/4pj6Ydfg_400x400.jpg",
+    "title": "tiny yawn (@TinyYawn) on X",
+    "description": "tiny yawn official account 各種依頼・お問い合わせはtinyyawn@gmail.comより承っております。"
+  },
+  "https://wakate.org/2026/10/04/59th-report/": {
+    "image": "https://wakate.org/assets/images/og-image.png",
+    "title": "第59回 情報科学若手の会 開催報告 | 情報科学若手の会",
+    "description": "情報科学若手の会は、情報科学に携わる学生、若手研究者、 社会人のディスカッションと交流の会です。幅広い分野から参加者を募り、 互いの交流を深めることで新たな発想が生まれることを目指しています。インフォーマルな雰囲気ですので、これから研究を始めるという方も是非ご参加下さい。"
+  },
+  "https://wiki.nixos.org/wiki/Cloudflared": {
+    "title": "Cloudflared - Official NixOS Wiki",
+    "description": "Cloudflared is a command line client that can be used to establish a network tunnel from the Cloudflare network to a server."
+  },
+  "https://www.amazon.co.jp/%25E3%2583%2597%25E3%2583%25AD%25E3%2582%25B0%25E3%2583%25A9%25E3%2583%259F%25E3%2583%25B3%25E3%2582%25B0Nim-%25E6%258A%2580%25E8%25A1%2593%25E3%2581%25AE%25E6%25B3%2589%25E3%2582%25B7%25E3%2583%25AA%25E3%2583%25BC%25E3%2582%25BA%25EF%25BC%2588NextPublishing%25EF%25BC%2589-%25E6%25B5%2585%25E7%2594%25B0-%25E7%259D%25A6%25E8%2591%2589/dp/4844379569": {
+    "title": "プログラミングNim (技術の泉シリーズ（NextPublishing）) | 浅田 睦葉 |本 | 通販 | Amazon",
+    "description": "Amazonで浅田 睦葉のプログラミングNim (技術の泉シリーズ（NextPublishing）)。アマゾンならポイント還元本が多数。浅田 睦葉作品ほか、お急ぎ便対象商品は当日お届けも可能。またプログラミングNim (技術の泉シリーズ（NextPublishing）)もアマゾン配送商品なら通常配送無料。"
+  },
+  "https://www.amazon.co.jp/%E6%BC%94%E7%BF%92-%E5%A4%A7%E5%AD%A6%E9%99%A2%E5%85%A5%E8%A9%A6%E5%95%8F%E9%A1%8C-%E6%95%B0%E5%AD%A6-%E5%A7%AB%E9%87%8E-%E4%BF%8A%E4%B8%80/dp/478191361X?th=1": {
+    "title": "演習 大学院入試問題[数学]I | 姫野 俊一, 陳 啓浩 |本 | 通販 | Amazon",
+    "description": "Amazonで姫野 俊一, 陳 啓浩の演習 大学院入試問題[数学]I。アマゾンならポイント還元本が多数。姫野 俊一, 陳 啓浩作品ほか、お急ぎ便対象商品は当日お届けも可能。また演習 大学院入試問題[数学]Iもアマゾン配送商品なら通常配送無料。"
+  },
+  "https://www.amazon.co.jp/2021-%E5%9F%BA%E6%9C%AC%E6%83%85%E5%A0%B1%E6%8A%80%E8%A1%93%E8%80%85-%E5%8D%88%E5%89%8D%E8%A9%A6%E9%A8%93%E5%AF%BE%E7%AD%96%E6%9B%B8-%E8%A9%A6%E9%A8%93%E5%AF%BE%E7%AD%96%E6%9B%B8%E3%82%B7%E3%83%AA%E3%83%BC%E3%82%BA-%E3%82%A2%E3%82%A4%E3%83%86%E3%83%83%E3%82%AFIT%E4%BA%BA%E6%9D%90%E6%95%99%E8%82%B2%E7%A0%94%E7%A9%B6%E9%83%A8/dp/4865752102": {
+    "title": "2021 基本情報技術者 午前試験対策書 (試験対策書シリーズ) | アイテックIT人材教育研究部 |本 | 通販 | Amazon",
+    "description": "AmazonでアイテックIT人材教育研究部の2021 基本情報技術者 午前試験対策書 (試験対策書シリーズ)。アマゾンならポイント還元本が多数。アイテックIT人材教育研究部作品ほか、お急ぎ便対象商品は当日お届けも可能。また2021 基本情報技術者 午前試験対策書 (試験対策書シリーズ)もアマゾン配送商品なら通常配送無料。"
+  },
+  "https://www.amazon.co.jp/2021-%E5%9F%BA%E6%9C%AC%E6%83%85%E5%A0%B1%E6%8A%80%E8%A1%93%E8%80%85-%E5%8D%88%E5%BE%8C%E8%A9%A6%E9%A8%93%E5%AF%BE%E7%AD%96%E6%9B%B8-%E8%A9%A6%E9%A8%93%E5%AF%BE%E7%AD%96%E6%9B%B8%E3%82%B7%E3%83%AA%E3%83%BC%E3%82%BA-%E3%82%A2%E3%82%A4%E3%83%86%E3%83%83%E3%82%AFIT%E4%BA%BA%E6%9D%90%E6%95%99%E8%82%B2%E7%A0%94%E7%A9%B6%E9%83%A8/dp/4865752110": {
+    "title": "2021 基本情報技術者 午後試験対策書 (試験対策書シリーズ) | アイテックIT人材教育研究部 |本 | 通販 | Amazon",
+    "description": "AmazonでアイテックIT人材教育研究部の2021 基本情報技術者 午後試験対策書 (試験対策書シリーズ)。アマゾンならポイント還元本が多数。アイテックIT人材教育研究部作品ほか、お急ぎ便対象商品は当日お届けも可能。また2021 基本情報技術者 午後試験対策書 (試験対策書シリーズ)もアマゾン配送商品なら通常配送無料。"
+  },
+  "https://www.docswell.com/s/ushitora-anqou/Z4473L-2025-10-11-141944": {
+    "image": "https://bcdn.docswell.com/page/V7N3L8MV78.jpg?width=480",
+    "title": "Nix と NixOS を使って 趣味 K8s クラスタを運用する | ドクセル",
+    "description": "https://docs.google.com/presentation/d/1HIcVwcGBKtWGiWHWKeTVnEuBe_Gg_PahtCEy1B-i6dA/edit?usp=sharing"
+  },
+  "https://www.ffmpeg.org/doxygen/2.5/avio_8h.html": {
+    "title": "FFmpeg: libavformat/avio.h File Reference",
+    "description": ""
+  },
+  "https://www.ga-tech.co.jp/": {
+    "image": "https://www.ga-tech.co.jp/config/wp-content/themes/ga/assets/images/share.png",
+    "title": "株式会社GA technologies - ジーエーテクノロジーズ",
+    "description": "株式会社GA technologies（ジーエーテクノロジーズ）は、「テクノロジー×イノベーションで、驚きと感動を生み続ける」というミッションを掲げ、不動産ビジネスの変革を中心に、X-Tech (クロステック)領域のビジネスに取り組んでいます。"
+  },
+  "https://www.ga-tech.co.jp/careers/": {
+    "image": "https://www.ga-tech.co.jp/config/wp-content/themes/ga/assets/images/share.png",
+    "title": "採用 | 株式会社GA technologies",
+    "description": "株式会社GA technologies（ジーエーテクノロジーズ）の新卒・中途採用サイト。代表や社員のインタビュー記事、人事メッセージ、事業内容、働く環境について紹介しています。"
+  },
+  "https://www.ghibli.jp/info/013251/": {
+    "image": "https://www.ghibli.jp/images/park1.jpg",
+    "title": "WEB会議などで使える「スタジオジブリ壁紙」 - スタジオジブリ｜STUDIO GHIBLI",
+    "description": "WEB会議などで使える「スタジオジブリ壁紙」。WEB会議などでご利用いただけるスタジオジブリ作品の壁紙を提供いたします。ご活用いただければ幸いです。 今回、ジブリパークの公式サイトに用いられた画像を、新たにジブリパークの壁紙として追加しました。 引き続き皆さまに楽しんでいただけたら嬉し…"
+  },
+  "https://www.gnu.org/software/stow/": {
+    "title": "Stow - GNU Project - Free Software Foundation",
+    "description": ""
+  },
+  "https://www.mod.go.jp/gsdf/reserve/apply/index.html": {
+    "image": "https://www.mod.go.jp/gsdf/reserve/assets/images/common/ogp.jpg",
+    "title": "防衛省・自衛隊：予備自衛官等制度",
+    "description": "予備自衛官補（一般・技能）採用試験の募集要項です。受付期間、試験日程、応募資格（年齢・免許等）から、訓練手当や任用後の処遇まで詳しく掲載。自衛官未経験から国防に貢献したい方は、募集締切や試験詳細をこちらでご確認ください。"
+  },
+  "https://www.openssh.org/": {
+    "title": "OpenSSH",
+    "description": "the main OpenSSH page"
+  },
+  "https://www.security-camp.or.jp/minicamp/osaka2026.html": {
+    "title": "セキュリティ・キャンプ2026ミニ（大阪開催）",
+    "description": "セキュリティ・キャンプウェブサイト。情報セキュリティについて、本格的に学びたいという意欲を持った学生・生徒の参加を募集しています。"
+  },
+  "https://www.toefl-ibt.jp/": {
+    "image": "https://www.toefl-ibt.jp/dcms_media/image/main_001.jpg",
+    "title": "TOEFL｜国際基準の英語能力試験",
+    "description": "TOEFLテスト日本事務局が運営する、TOEFLテストの情報を掲載したサイトです。受験者の方だけでなく、団体・教職員の方々にも有益な情報をご提供します。"
+  },
+  "https://www.youtube.com/channel/UCpMdV1dc2EazEf-TEvxxb1A": null,
+  "https://www.youtube.com/embed/4WiJNVfEZpc": {
+    "title": "YouTube",
+    "description": ""
+  },
+  "https://www.youtube.com/embed/dyekOi-rdMA": {
+    "title": "YouTube",
+    "description": ""
+  },
+  "https://www.youtube.com/embed/L9DKMs-oW2A": {
+    "title": "YouTube",
+    "description": ""
+  },
+  "https://www.youtube.com/embed/rdBw2vHQ3Qw?start=413": {
+    "title": "YouTube",
+    "description": ""
+  },
+  "https://www.youtube.com/embed/VsLlCNzGQ-s": {
+    "title": "YouTube",
+    "description": ""
+  },
+  "https://www.youtube.com/watch?v=_oy9FhklM90": null,
+  "https://www.youtube.com/watch?v=23QGadVIwr4": null,
+  "https://www.youtube.com/watch?v=34yuRcPR0pw": null,
+  "https://www.youtube.com/watch?v=3KO2U_jauYU": null,
+  "https://www.youtube.com/watch?v=77VroIdA6mk": null,
+  "https://www.youtube.com/watch?v=fHeuMAxeKnY": null,
+  "https://www.youtube.com/watch?v=jFEFl5NfBos": null,
+  "https://www.youtube.com/watch?v=Ka8bOSHAKjQ": null,
+  "https://www.youtube.com/watch?v=qFWm9A3K7QA": null,
+  "https://www.youtube.com/watch?v=tOwfE7v1Gn8": null,
+  "https://www.youtube.com/watch?v=ZjwLx_Aevek": null,
+  "https://youtu.be/adHHzPCYYGM": null,
+  "https://youtu.be/WbDLuKhKwfc": null,
+  "https://zenn.dev/asa1984/articles/nixos-is-the-best": {
+    "image": "https://res.cloudinary.com/zenn/image/upload/s--bffayKM4--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:NixOS%25E3%2581%25A7%25E6%259C%2580%25E5%25BC%25B7%25E3%2581%25AELinux%25E3%2583%2587%25E3%2582%25B9%25E3%2582%25AF%25E3%2583%2588%25E3%2583%2583%25E3%2583%2597%25E3%2582%2592%25E4%25BD%259C%25E3%2582%258D%25E3%2581%2586%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:asa1984%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzgzNGIyMzEyNDUuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+    "title": "NixOSで最強のLinuxデスクトップを作ろう"
+  },
+  "https://zenn.dev/asa1984/books/nix-hands-on": {
+    "image": "https://res.cloudinary.com/zenn/image/upload/s--Keyde8u6--/g_center%2Ch_280%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYm9va19jb3Zlci81YjBlZDY2ZWZlLnBuZw==%2Cw_200/v1627283836/default/og-base-book_yz4z02.jpg?_a=BACMTiAE",
+    "title": "Nix入門: ハンズオン編",
+    "description": "Nixの使い方を学ぶためのハンズオンガイド Nix言語の基本からNix CLIの使い方、パッケージのビルド方法まで、実際に手を動かしながら学びましょう。 前編: 『Nix入門』 https://zenn.dev/asa1984/books/nix-introduction"
+  },
+  "https://zenn.dev/asa1984/books/nix-introduction": {
+    "image": "https://res.cloudinary.com/zenn/image/upload/s--NDjSmQ0C--/g_center%2Ch_280%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYm9va19jb3Zlci81Yzg3ZDk2ZGM5LnBuZw==%2Cw_200/v1627283836/default/og-base-book_yz4z02.jpg?_a=BACMTiAE",
+    "title": "Nix入門",
+    "description": "現代最強のパッケージマネージャNixを知ろう！ Nixって何？と疑問に思っている方に向けて、Nixのコンセプトと仕組みを解説します。 後編: 『Nix入門: ハンズオン編』 https://zenn.dev/asa1984/books/nix-hands-on"
+  },
+  "https://zenn.dev/momeemt": {
+    "image": "https://static.zenn.studio/user-upload/avatar/ba1e4e4b21.jpeg",
+    "title": "Mutsuha Asadaさんのプロフィール",
+    "description": "興味: ソフトウェアエンジニアリングの自動化・ビルドシステム / Reprodicable buildsや宣言的なシステムが好み / https://blog.momee.mt に引っ越しました"
+  },
+  "https://zenn.dev/momeemt/articles/alacritty-hints": {
+    "image": "https://res.cloudinary.com/zenn/image/upload/s--zJt6lezb--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Alacritty%2520Hints%2520%25E3%2581%25A8%2520tmux%2520%25E3%2581%25A7%25E3%2582%25BF%25E3%2583%25BC%25E3%2583%259F%25E3%2583%258A%25E3%2583%25AB%25E6%2593%258D%25E4%25BD%259C%25E3%2582%2592%25E5%25BF%25AB%25E9%2581%25A9%25E3%2581%25AB%25E3%2581%2599%25E3%2582%258B%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:Mutsuha%2520Asada%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2JhMWU0ZTRiMjEuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+    "title": "Alacritty Hints と tmux でターミナル操作を快適にする"
+  },
+  "https://zenn.dev/momeemt/articles/developed-half-scratch-blog": {
+    "image": "https://res.cloudinary.com/zenn/image/upload/s--TYUwKf4_--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E8%2587%25AA%25E4%25BD%259C%25E3%2583%259E%25E3%2583%25BC%25E3%2582%25AF%25E3%2582%25A2%25E3%2583%2583%25E3%2583%2597%25E8%25A8%2580%25E8%25AA%259E%25E3%2581%258B%25E3%2582%2589%25E3%2581%25AF%25E3%2581%2598%25E3%2582%2581%25E3%2582%258B%25E8%2587%25AA%25E4%25BD%259C%25E3%2583%2596%25E3%2583%25AD%25E3%2582%25B0%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:Mutsuha%2520Asada%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2JhMWU0ZTRiMjEuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+    "title": "自作マークアップ言語からはじめる自作ブログ"
+  },
+  "https://zenn.dev/momeemt/articles/dotfiles2025": {
+    "image": "https://res.cloudinary.com/zenn/image/upload/s--zrmfRawp--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_76:2025%25E5%25B9%25B4%25E3%2581%25AEdotfiles%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:Mutsuha%2520Asada%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2JhMWU0ZTRiMjEuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+    "title": "2025年のdotfiles"
+  },
+  "https://zenn.dev/momeemt/books/make-your-own-build-system": {
+    "image": "https://static.zenn.studio/images/logo-only-dark.png",
+    "title": "ビルドシステムを自作しよう",
+    "description": "ビルドシステムを使っていますか？私たちが普段使うアプリケーションも、複雑なビルド工程を通して作られています。この本では、シンプルなビルドシステムを一から構築し、その仕組みを理解します。複雑なビルドに立ち向かいましょう！"
+  },
+  "https://zenn.dev/reputeless/articles/idea-mitoujr": {
+    "image": "https://res.cloudinary.com/zenn/image/upload/s--0rGaBULV--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E6%259C%25AA%25E8%25B8%258F%25E3%2582%25B8%25E3%2583%25A5%25E3%2583%258B%25E3%2582%25A2%25E3%2580%2581%25E4%25BC%259D%25E3%2582%258F%25E3%2582%258B%25E6%258F%2590%25E6%25A1%2588%25E6%259B%25B8%25E3%2582%2592%25E4%25BD%259C%25E3%2582%258B%25205%2520%25E3%2581%25A4%25E3%2581%25AE%25E3%2582%25B3%25E3%2583%2584%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:Ryo%2520Suzuki%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EtL0FPaDE0R2hPeHhDTmN5RHBZaTlRUktvZXhPU1dZcDdZQTgwWHBrcjVoWFlhV1E9czI1MC1j%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+    "title": "未踏ジュニア、伝わる提案書を作る 5 つのコツ"
+  },
+  "https://zenn.dev/ryo_kawamata/articles/introduce-chezmoi": {
+    "image": "https://res.cloudinary.com/zenn/image/upload/s---CX285k3--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:chezmoi%2520%25E3%2581%25A7%2520dotfiles%2520%25E3%2582%2592%25E6%2589%258B%25E8%25BB%25BD%25E3%2581%25AB%25E6%259F%2594%25E8%25BB%259F%25E3%2581%25AB%25E3%2582%25BB%25E3%2582%25AD%25E3%2583%25A5%25E3%2582%25A2%25E3%2581%25AB%25E7%25AE%25A1%25E7%2590%2586%25E3%2581%2599%25E3%2582%258B%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:ryo_kawamata%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzU2N2NiMTI0ZWYuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+    "title": "chezmoi で dotfiles を手軽に柔軟にセキュアに管理する"
+  },
+  "https://zenn.dev/vim_jp/articles/a6839f7204a611": {
+    "image": "https://res.cloudinary.com/zenn/image/upload/s--niJkIsJy--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Neovim%25200.12%25EF%25BC%2588%25E9%2596%258B%25E7%2599%25BA%25E7%2589%2588%25EF%25BC%2589%25E3%2581%25A7copilot-language-server%25E3%2582%2592%25E8%25A8%25AD%25E5%25AE%259A%25E3%2581%2597%25E3%2581%25A6%25E3%2581%25BF%25E3%2581%259F%25E3%2581%259E%25EF%25BC%2588%25E8%2584%25B1copilot...%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_34:kawarimidoll%2Cx_220%2Cy_108/bo_3px_solid_rgb:d6e3ed%2Cg_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzU1YzllYzNiYzAuanBlZw==%2Cr_20%2Cw_90%2Cx_92%2Cy_102/co_rgb:6e7b85%2Cg_south_west%2Cl_text:notosansjp-medium.otf_30:vim-jp%2Cx_220%2Cy_160/bo_4px_solid_white%2Cg_south_west%2Ch_50%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2QxNjFiNWRjZTUuanBlZw==%2Cr_max%2Cw_50%2Cx_139%2Cy_84/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+    "title": "Neovim 0.12（開発版）でcopilot-language-serverを設定してみたぞ（脱copilot.lua）"
+  },
+  "https://zsh.sourceforge.io/Doc/Release/zsh_toc.html": {
+    "title": "Table of Contents (zsh)",
+    "description": "Table of Contents (zsh)"
+  }
+}
