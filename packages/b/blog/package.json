@@ -7,6 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "edit": "node --experimental-strip-types editor/server.ts",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",

@@ -12,6 +12,9 @@ import remarkMath from 'remark-math';
 import remarkTweetEmbeds from './src/lib/remark-tweet-embeds.ts';
 
 const site = process.env.BLOG_SITE ?? 'https://blog.momee.mt';
+const editorPlugins = process.env.BLOG_DRAFT_EDITOR === '1'
+  ? [(await import('./editor/remark-rendered-blocks.ts')).default] : [];
+
 // https://astro.build/config
 export default defineConfig({
   site,
@@ -28,6 +31,7 @@ export default defineConfig({
     remarkPlugins: [
       remarkMath,
       remarkGfm,
+      ...editorPlugins,
       remarkTweetEmbeds,
       remarkInlineFootnotes,
       remarkImageCaptions,
