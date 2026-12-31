@@ -1,0 +1,103 @@
+---
+title: "Nimで湯婆婆を実装してみる"
+category: Tech
+description: フン。{name}というのかい。贅沢な名だねぇ。
+tags:
+  - "Nim"
+  - "ネタ"
+thumbnail: horror-armor
+pubDate: 2020/10/12
+slug: nim-yubaba
+---
+
+## はじめに
+
+こんにちは。
+Qiitaのトレンドを覗いてみると、湯婆婆が一世を風靡していて衝撃を受けたので、Nimで湯婆婆を実装することにしました。どういう発想？
+
+本記事は、[@Nemesis](https://qiita.com/Nemesis)さんの[Javaで湯婆婆を実装してみる](https://qiita.com/Nemesis/items/c7192a7c510788d2cba2)という記事のパロディです。
+
+> この記事は僕が電車の中で思いついたものを元にしたネタ投稿です。
+何か技術を書き記したものではありませんのでご容赦ください。
+それから、この記事は映画「千と千尋の神隠し」のネタバレになる可能性があります。
+「大丈夫！」って人だけ下に進んでください。
+
+### 実装
+
+```nim
+import strformat, strutils, random, unicode
+
+proc yubaba () =
+  echo "契約書だよ。そこに名前を書きな。"
+  let keiyakusho = proc (): string = stdin.readLine
+  let name = keiyakusho()
+  
+  echo fmt"フン。{name}というのかい。贅沢な名だねぇ。"
+  randomize()
+  let newNameIndex = rand(name.runeLen-1)
+  echo newNameIndex
+  let newName = name.runeSubStr(newNameIndex, 1)
+
+  echo fmt"今からお前の名前は{newName}だ。いいかい、{newName}だよ。分かったら返事をするんだ、{newName}!!"
+
+yubaba()
+```
+
+Nimでは、他言語の関数を**プロシージャ**と呼んでおり、`proc`で宣言します。
+今回は湯婆婆プロシージャを作成しました。
+
+`stdin.readLine`で標準入力を受け付けられますが、本家に倣って契約書と名前を分けるため、契約書は**標準入力を受け取るラムダ式**として扱いました。
+
+また、Nimでは標準の文字列型である`string`型では、`unicode`を正しく扱えないという問題があります。そこで、`unicode`モジュールをインポートし、`len`ではなく、**`runeLen`**、`substr`ではなく、**`runeSubStr`**を利用しました。
+
+ちなみに、`substr`は文字列を分割するプロシージャで、定義は以下のようになっています。
+
+```nim
+proc substr(s: string; first, last: int): string {...}
+```
+
+しかし、`runeSubStr`では、
+
+```nim
+proc runeSubStr(s: string; pos: int; len: int = int.high): string {...}
+```
+
+となっています。何が言いたいかというと、`subsur`は文字列の最初と最後のindexをパラメータにとりますが、`runeSubStr`は文字列の最初のindexと**切り取る長さ**をパラメータにとります。ここでハマりました。
+
+また、Nimのrandomは`randomize()`を呼び出してあげることで毎回シード値を初期化できます。
+
+`fmt""`はフォーマット文字列で、`strformat`モジュールで定義されています。
+変数展開ができるので、便利です。
+
+### おまけ
+```bash
+momiyama@MomeeMac Desktop % ./yubaba
+契約書だよ。そこに名前を書きな。
+
+フン。というのかい。贅沢な名だねぇ。
+/Users/momiyama/Desktop/yubaba.nim(16) yubaba
+/Users/momiyama/Desktop/yubaba.nim(10) yubaba
+/Users/momiyama/.choosenim/toolchains/nim-1.4.0/lib/pure/random.nim(250) rand
+/Users/momiyama/.choosenim/toolchains/nim-1.4.0/lib/system/fatal.nim(49) sysFatal
+Error: unhandled exception: value out of range: -1 notin 0 .. 9223372036854775807 [RangeDefect]
+```
+
+本家に倣って、名前を入力しないとパニックを起こすようにしました。
+
+### 最後に
+ここまで読んでいただきありがとうございました。
+どういう発想をしていたら湯婆婆を実装するという境地に至るのでしょうか。本当にすごいです。
+これからは`Hello, World`ではなく、**湯婆婆**が流行りそうですね。
+
+---
+
+Nimは、Pythonと同じインデントブロックを文法に採用した、モダンなシステムプログラミング言語です！
+CやC++、Objective-C、JavaScriptにトランスパイルでき、速度の恩恵や、AltJSとしての利用によって幅広く活用することができます。
+まだNimを触ったことがない方は、ぜひ勉強してみてください！
+
+**Nimに関する資料など**
+
+- [Nimを知ってほしい](https://qiita.com/happy_packet/items/3c59abf9875f4f6869c9)
+- [至高の言語、Nimを始めるエンジニアへ](https://qiita.com/rigani/items/6e87c7cee6903ed65ed2)
+- [Nim in Japan](https://qiita.com/organizations/nim-in-japan)
+- [Nim XD Book1](https://zenn.dev/momeemt/books/nim-xd-book-1)

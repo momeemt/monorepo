@@ -1,0 +1,483 @@
+---
+title: "NimでVue.js風のCanvas APIライブラリを作っている話"
+category: Tech
+description: "メタプロ2020"
+tags:
+  - "Nim"
+  - "canvas"
+  - "JavaScript"
+thumbnail: presentation-animation
+pubDate: 2020/10/25
+slug: blackvas-canvas-library
+---
+
+## はじめに
+こんにちは。高校2年生の[momeemt](https://twitter.com/mommeemt)です。
+今回は、Nimというプログラミング言語を使って、Vue.js風のCanvas（HTML5 APIの1つ）ライブラリ、「**[Blackvas](https://github.com/momeemt/Blackvas)**」を開発している話についてまとめていきます。
+
+Canvasとは、**&lt;canvas&gt;**要素とJavaScriptを用いてグラフィックを描画するための、HTML5 APIの1つです。詳しくは[Canvas API - Web API | MDN](https://developer.mozilla.org/ja/docs/Web/API/Canvas_API)をご覧ください。本記事では、Canvasそのものについての解説は、必要以外は省きます。
+
+また、Nimとは2008年に最初の開発バージョンが、2019年に安定版がリリースされたモダンなシステムプログラミング言語です。Pythonのような構文を採用した一見インタプリタ言語のような言語ですが、静的型付けで、**C言語やObjective-C、JavaScriptにトランスパイルできます**。Nimについては、[公式サイト](https://nim-lang.org/)や、Qiitaに投稿されている[Nimを知ってほしい](https://qiita.com/happy_packet/items/3c59abf9875f4f6869c9)などの解説記事をお読みください。
+
+本ライブラリは[GitHub](https://github.com/momeemt/Blackvas)で公開しています。
+Nimbleにも公開しておりますので、
+
+```bash
+nimble install blackvas
+```
+
+でイントールして使い始めることができます。
+また、開発途中のライブラリであり、破壊的変更が行われることがあります。
+
+## 動機
+
+### Canvas APIにおけるライブラリの必要性
+Canvas APIは、かなり低レベルなAPIです。パスの設定・描画、気持ち程度に四角形などの描画が提供されていますが、直接Canvas APIのみを利用して開発することは憚られます。
+ですから、[EaselJS](http://www.createjs.com/easeljs)や[Paper.js](http://paperjs.org/)などのサードパーティ製のJavaScriptライブラリが開発されてきました。
+では、それらのコードを眺めてみましょう。
+
+```js
+var stage = new createjs.Stage("stage");
+var shape = new createjs.Shape();
+shape.graphics.beginFill("blue");
+shape.graphics.drawCircle(0, 0, 100);
+stage.addChild(shape);
+```
+
+```js
+const circle = Shape.Circle(0, 0, 100);
+circle.fillColor = 'blue';
+paper.view.draw();
+```
+
+これらは、青い円を描画するだけのプログラムです。シンプルな処理ですが、どちらのライブラリからも方向性は感じ取ることはできます。
+Canvas APIを愚直に用いると、
+
+```js
+const canvas = document.getElementById('canvas')
+const context = canvas.getContext('2d')
+context.beginPath()
+context.arc(100, 100, 100, 0 * Math.PI / 180, 360 * Math.PI / 180, false)
+context.fillStyle = 'blue'
+context.fill()
+```
+
+このようなコードが必要になります。Canvas APIは円の描画関数を提供しませんから、円弧のPathを動く`arc`関数を用いて描くことになります。
+
+この程度ならCanvas APIでも良い、と感じられるでしょう。しかし、Canvas APIは本当に上のようなシンプルなパスを描くことだけを提供した良くも悪くも最低限のライブラリです。例えば、Canvas APIはHTMLサイドがCanvas要素1つだけで、ほとんどJavaScriptが描画を担うため、クリックイベントを始めとしたイベント系は描画した要素に対して適用させることはできません。
+
+サードパーティライブラリはそのような点もサポートしていることが多いため、描画することが増えるにつれて、ライブラリの存在が頼りになることでしょう。
+
+### 既存ライブラリの問題点
+しかし、私は既存ライブラリには問題点があると考えました。
+
+Canvas APIで行う描画はアニメーションなども用いられ、複雑で、込み入ったものになりがちです。しかし、既存ライブラリは**描画**や**イベント**に関してはサポートを行いますが、**設計**についてはサポートを行いません。
+開発者自身で、複雑なCanvasプログラムを保守していかなければならないのです。
+
+話はWeb開発になりますが、近年では、JQueryで行われやすい手続き型プログラミングは規模の拡大と主に保守の困難さから敬遠されるようになりました。代わりに、Vue.jsやReactのような宣言型UIライブラリが台頭し、誰も彼もがこれらを使ってWebフロントエンド開発を行うようになりました。
+
+宣言型プログラミングというのは、ある対象の性質を宣言することでプログラムを構築する手法です。
+関数型プログラミングも、宣言型プログラミングに属しています。特に、Reactは関数型プログラミングによく影響を受けているように感じます。
+
+Vue.jsは、*Evan You*氏が開発した人気のある宣言型UIライブラリのひとつです。
+
+```vue
+<template>
+  <div>{{ message }}</div>
+</template>
+
+<script>
+export default {
+  data () {
+    return {
+      message: 'Hello, Vue.js'
+    }
+  }
+}
+</script>
+```
+
+Vue.jsの宣言的UI・コンポーネント志向は、Canvasにも適用できるのではないかと思いました。特に、図形の描画において同じような素材 = コンポーネントが大量に存在するでしょうから、コンポーネント指向とも親和性が高いはずだと考えました。
+
+そのことから、ユーザーが利用しやすい高レベルの関数を提供することと、宣言的UI・コンポーネント指向を提供することで、より設計しやすく簡潔に記述できることを目指したライブラリを開発し始めました。
+
+## Blackvasのサンプルコード
+ここでBlackvasの使い方について事細かく説明するのは野暮ですから、サンプルコードをもとに簡単に解説します。
+
+```nim
+import Blackvas, random
+
+Blackvas:
+  shapes:
+    shape MyCircle:
+      circle(100f, 100f, 100f)
+  
+  style:
+    id red:
+      color = PrimaryColor.red
+  
+  data:
+    var
+      dx = 5.0
+      dy = 5.0
+  
+  methods:
+    proc randomWalk(context: var VasContext) =
+      context.x += dx
+      context.y += dy
+      var dPos = rand(5.0) + 5.0
+      if context.x <= 0:
+        dx = dPos
+      elif context.y <= 0:
+        dy = dPos
+      elif context.x + 200.0 >= width:
+        dx = -dPos
+      elif context.y + 200.0 >= height:
+        dy = -dPos
+  
+  data:
+    const redId = "red"
+
+  view:
+    MyCircle:
+      id = redId
+      @animation = randomWalk
+```
+
+図形がコンポーネントとして`shapes`で切り出されています。
+定義されたshapeは、`view`内から呼び出すことで画面に描画されます。
+
+図形の色などスタイルを変更したい場合には、`style`に記述します。図形は`id`と`class`を持つことができるので、それらを用いるか、shape名からスタイルを適用できます。
+
+`methods`内にあるプロシージャ（他言語の関数のことをNimではプロシージャと呼びます）は、`VasContext`型のパラメータを受け取ります。これは、呼び出し元のshapeのデータを保持しており、座標などのデータを操作することができます。
+
+shape呼び出しの中にある`@animation`は、アニメーションを実行します。正確には、20msごとに設定したプロシージャが呼び出されます。
+また、サンプル内にはありませんが`@click`を用いることで、shapeごとに独立したクリックイベントを発行します。
+
+## Blackvasの実装
+Blackvasの雰囲気を感じ取っていただけたでしょうか。
+それでは、これらの実装について触れていきます。
+
+### NimからCanvasを利用する
+Nimは、JavaScriptにトランスパイルできると序文で説明しましたが、JavaScriptの資産を利用することもできます。
+
+```nim
+import dom
+
+type
+  Event* = ref EventObj
+  EventObj {.importc.} = object of RootObj
+    target*: Node
+  ...
+
+Canvas* = ref CanvasObj
+  
+CanvasObj {.importc.} = object of dom.Element
+  width* : float
+  height* : float
+
+...
+
+# methods
+proc addEventListener*(et: Canvas, ev: cstring, cb: proc(ev: Event), useCapture: bool = false) {.importcpp.}
+proc addEventListener*(et: Window, ev: cstring, cb: proc(ev: Event), useCapture: bool = false) {.importcpp.}
+
+proc arc*(c: CanvasContext2d, x: float, y: float, radius: float, startAngle: float, endAngle: float, anticlockwise: bool = false) {.importcpp.}
+
+...
+```
+
+一部省略していますが、Blackvasの[canvas.nim](https://github.com/momeemt/Blackvas/blob/master/src/Blackvas/canvas.nim)というコードです。
+標準ライブラリからDOMを扱える`dom`モジュールが提供されているので、`import dom`で読み込めます。
+また、コンパイラに補足的に情報を付与するプラグマ`{.importcpp.}`を用いて、JavaScriptから`addEventListener`、`arc`などの関数を読み込んでいます。
+
+ちなみに逆も同様で、JavaScriptからNimのコードを呼び出すこともできます。
+
+### 仮想Canvas
+Canvasでは、各々の要素のパラメータを変化させてアニメーションを行うことがよくあります。
+Blackvasでもそれをサポートしているので、コンパイル時に出力されるCanvas情報が確定してしまうと、アニメーションを発生させることができません。
+そこで、仮想Canvasという、実際に画面に描画される前にJSONの形でshapeとviewに出力される
+shapeの情報を保持して、その情報をもとに描画されます。そうすることでCanvasのアニメーションは再描画を繰り返して実現しますから、仮想Canvasの更新 + 画面の再描画を行うだけで実現できることになります。
+
+```nim
+macro Blackvas*(body: untyped): untyped =
+
+  result = """
+import json, strutils, math, dom, tables
+var
+  canvas*: Canvas
+  context*: CanvasContext2d
+  globalEvent*: Blackvas.Event
+  virtualCanvas* = %* { "virtual_canvas": {}, "shapes": {}, "styles": {} }
+""".parseStmt
+
+  result.add quote do:
+    proc removeDoubleQuotation(str: string): string =
+      result = str[1..str.len-2]
+    proc drawShape (context: CanvasContext2d, shapesArr: JsonNode, baseX: float, baseY: float) =
+      for obj in shapesArr:
+        let rawObjFunc = obj["func"].pretty
+        let objFunc = rawObjFunc[1..rawObjFunc.len-2]
+        case objFunc:
+        of "style_color":
+          let color = removeDoubleQuotation(obj["color"].pretty)
+          context.fillStyle = color
+        of "rect":
+          let
+            x = obj["x"].pretty.parseFloat + baseX
+            y = obj["y"].pretty.parseFloat + baseY
+            width = obj["width"].pretty.parseFloat
+            height = obj["height"].pretty.parseFloat
+          context.beginPath()
+          context.rect(x, y, width, height)
+          context.fill()
+        of "text":
+          let
+            value = removeDoubleQuotation(obj["value"].pretty)
+            x = obj["x"].pretty.parseFloat + baseX
+            y = obj["y"].pretty.parseFloat + baseY
+          context.strokeText(value, x, y)
+          context.fillText(value, x, y)
+        of "triangle":
+          let
+            v1x = obj["x1"].pretty.parseFloat + baseX
+            v1y = obj["y1"].pretty.parseFloat + baseY
+            v2x = obj["x2"].pretty.parseFloat + baseX
+            v2y = obj["y2"].pretty.parseFloat + baseY
+            v3x = obj["x3"].pretty.parseFloat + baseX
+            v3y = obj["y3"].pretty.parseFloat + baseY
+          context.beginPath()
+          context.moveTo(v1x, v1y)
+          context.lineTo(v2x, v2y)
+          context.lineTo(v3x, v3y)
+          context.fill()
+        of "circle":
+          let
+            x = obj["x"].pretty.parseFloat + baseX
+            y = obj["y"].pretty.parseFloat + baseY
+            r = obj["r"].pretty.parseFloat
+          context.beginPath()
+          context.arc(x, y, r, 0, 2 * math.PI)
+          context.fill()
+
+    proc draw (context: CanvasContext2d) =
+      context.clearRect(0, 0, canvas.width, canvas.height)
+      let virtualCanvasObjects = virtualCanvas["virtual_canvas"]
+      let shapesObjects = virtualCanvas["shapes"]
+      let styleObjects = virtualCanvas["styles"]
+      for item in virtualCanvasObjects.pairs:
+        if not item.val.hasKey("shape"):
+          continue
+        let shapeName = removeDoubleQuotation(item.val["shape"].pretty)
+        var
+          idName = ""
+          className = ""
+          baseX = 0.0
+          baseY = 0.0
+        if item.val.hasKey("id"):
+          idName = "#" & removeDoubleQuotation(item.val["id"].pretty)
+        if item.val.hasKey("class"):
+          className = "." & removeDoubleQuotation(item.val["class"].pretty)
+        if item.val.hasKey("x"):
+          baseX = item.val["x"].getFloat.float
+        if item.val.hasKey("y"):
+          baseY = item.val["y"].getFloat.float
+        context.font = "24px Arial"
+        context.fillStyle = "#000000"
+        context.textAlign = "start"
+        let shapeArray = shapesObjects[shapeName]
+        let styleArrayById = styleObjects[idName]
+        for obj in styleArrayById:
+          let
+            style = removeDoubleQuotation(obj["style"].pretty)
+            value = removeDoubleQuotation(obj["value"].pretty)
+          case style:
+          of "color":
+            context.fillStyle = value
+        drawShape(context, shapeArray, baseX, baseY)
+
+    window.addEventListener("load",
+      proc (event: Event) =
+        if document.getElementById(canvasId) == nil:
+          let blackvas = document.getElementById("Blackvas")
+          canvas = dom.document.createElement("canvas").Canvas
+          canvas.id = canvasId
+          canvas.height = height
+          canvas.width = width
+          blackvas.appendChild(canvas)
+        else:
+          canvas = document.getElementById(canvasId).Canvas
+        
+        context = canvas.getContext2d()
+
+        when Debug:
+          echo pretty virtualCanvas
+        draw(context)
+        echo "Hello, Blackvas ;)"
+    )
+  result.add body
+
+```
+
+これは、`Blackvas`マクロです。Nimのマクロは、C言語のプリプロセッサのような単なる項置き換えマクロではなく、抽象構文木を構築して返すことができるので高い表現力を持っています。
+
+`virtualCanvas`は、JSON型の変数で、その要素の`virtual_canvas`は、view層で呼び出された描画されるshape、`shapes`は定義されたshape全て、`styles`は定義されたstyle全てが格納されます。
+
+吐き出される`draw`プロシージャは、仮想Canvasの情報をもとにCanvas contextに適用しています。そこで呼び出される`draw_shape`プロシージャは、実際に`shapes`の要素をCanvasのcontextに書き出します。
+
+`Blackvas`マクロはBlackvasプログラムの一番最初で呼び出されることを前提にしています。なぜなら、ここで最初に`virtual_canvas`変数が定義されることを他のマクロは期待しているからです。
+ユーザーは、コンポーネント指向や宣言的UIの恩恵を受けるために、いくつかの制約を守らなければいけないようになっています。
+
+### クリックイベントの実装
+開発でおそらく最も苦労したことは、クリックイベントの実装です。
+現在は、Blackvasが提供している図形が四角形、三角形、丸のみですが、今後自由に記述できるパスなどを追加したら実装が地獄になる予感がします。
+
+Canvas領域の中で図形がどの座標に位置しているか、クリックした座標がそれらの図形の内側の存在するかを判定しています。
+`getAddListenderClickEvent`は、`shapes`マクロから吐き出されるプロシージャです。処理自体はとても単純なのですが、このプロシージャも`NimNode`という構文木を返すので、実際にされるコードまで3段階あり、途中でどの段階のコードを考えているのか混乱することが多々ありました。
+プロシージャ名を受け取って呼び出さなければならないので、構文木を扱う段階まではずっと構文木を返すコードを考え続けなければならずこのような実装になりましたが、もう少しあったんじゃないかとも思います。
+
+```nim
+proc getAddListenerClickEvent (procedureName: NimNode, shape: string, shapeInstanceName: string): NimNode =
+      let shapeNimNode = shape.parseStmt
+      var devideShapes = newSeq[string]()
+      for sentence in shapeNimNode:
+        let shapeKind = sentence[0].repr
+        case shapeKind:
+        of "rect":
+          devideShapes.add (%* {
+            "kind": shapeKind,
+            "x": sentence[1].floatVal.float,
+            "y": sentence[2].floatVal.float,
+            "width": sentence[3].floatVal.float,
+            "height": sentence[4].floatVal.float
+          }).pretty
+        of "triangle":
+          devideShapes.add (%* {
+            "kind": shapeKind,
+            "x1": sentence[1].floatVal.float,
+            "y1": sentence[2].floatVal.float,
+            "x2": sentence[3].floatVal.float,
+            "y2": sentence[4].floatVal.float,
+            "x3": sentence[5].floatVal.float,
+            "y3": sentence[6].floatVal.float
+          }).pretty
+        of "circle":
+          devideShapes.add (%* {
+            "kind": shapeKind,
+            "x": sentence[1].floatVal.float,
+            "y": sentence[2].floatVal.float,
+            "r": sentence[3].floatVal.float
+          }).pretty
+
+      result = quote("@@") do:
+        import json
+        window.addEventListener("load",
+          proc(event: Event) =
+            var canvas: Canvas
+            if document.getElementById(canvasId) == nil:
+              let blackvas = document.getElementById("Blackvas")
+              canvas = dom.document.createElement("canvas").Canvas
+              canvas.id = canvasId
+              canvas.height = height
+              canvas.width = width
+              blackvas.appendChild(canvas)
+            else:
+              canvas = document.getElementById(canvasId).Canvas
+            let context = canvas.getContext2d()
+            canvas.addEventListener("click", 
+              proc (event: Blackvas.Event) =
+                let shapeInstance = virtualCanvas["virtual_canvas"][@@shapeInstanceName]
+                echo shapeInstance.pretty
+                var
+                  # Shapeの基準座標
+                  baseShapeX = 0.0
+                  baseShapeY = 0.0
+                if shapeInstance.hasKey("x"):
+                  baseShapeX = shapeInstance["x"].getFloat
+                if shapeInstance.hasKey("y"):
+                  baseShapeY = shapeInstance["y"].getFloat
+                let
+                  canvasRect = canvas.getBoundingClientRect()
+                  # click時のCanvas内における基準座標
+                  basePointX = event.clientX - canvasRect.left
+                  basePointY = event.clientY - canvasRect.top
+                var isClick = false
+                var shapes = newSeq[JsonNode]()
+                for shapeStr in @@devideShapes:
+                  shapes.add shapeStr.parseJson
+                for shape in shapes:
+                  let
+                    rawKind = shape["kind"].pretty
+                    kind = rawKind[1..rawKind.len-2]
+                  case kind:
+                  of "rect":
+                    let
+                      x = shape["x"].getFloat + baseShapeX
+                      y = shape["y"].getFloat + baseShapeY
+                      width = shape["width"].getFloat
+                      height = shape["height"].getFloat
+                      intoCond1 = x <= basePointX and y <= basePointY
+                      intoCond2 = (x + width) >= basePointX and (y + height) >= basePointY
+                    if intoCond1 and intoCond2:
+                      isClick = true
+                  
+                  of "triangle":
+                    # ベクトル係数を計算して三角形内にクリック座標が含まれているか
+                    let
+                      x1 = shape["x1"].getFloat + baseShapeX
+                      y1 = shape["y1"].getFloat + baseShapeY
+                      x2 = shape["x2"].getFloat + baseShapeX
+                      y2 = shape["y2"].getFloat + baseShapeY
+                      x3 = shape["x3"].getFloat + baseShapeX
+                      y3 = shape["y3"].getFloat + baseShapeY
+                      area = 0.5 * (-y2 * x3 + y1 * (-x2 + x3) + x1 * (y2 - y3) + x2 * y3)
+                      sScala = 1 / (2 * area) * (y1 * x3 - x1 * y3 + (y3 - y1) * basePointX + (x1 - x3) * basePointY)
+                      tScala = 1 / (2 * area) * (x1 * y2 - y1 * x2 + (y1 - y2) * basePointX + (x2 - x1) * basePointY)
+                      scalaDiff = 1 - sScala - tScala
+                    if (0 < sScala and sScala < 1) and (0 < tScala and tScala < 1) and (0 < scalaDiff and scalaDiff < 1):
+                      isClick = true
+                  
+                  of "circle":
+                    let
+                      x = shape["x"].getFloat + baseShapeX
+                      y = shape["y"].getFloat + baseShapeY
+                      r = shape["r"].getFloat
+                      pointDistanceSquare = (x - basePointX) ^ 2 + (y - basePointY) ^ 2
+                    if pointDistanceSquare <= r ^ 2:
+                      isClick = true
+                if isClick:
+                  var vasContext = getVasContext(@@shapeInstanceName)
+                  @@procedureName(vasContext)
+                  restructJson(@@shapeInstanceName, vasContext)
+                  draw(context)
+            )
+        )
+```
+
+## 展望など
+現在、BlackvasはVue.js風の文法や、コンポーネント指向や宣言的UIの恩恵を受けるため、制約を守ったり、大部分を`macro`で記述しなければいけないというデメリットがあります。
+
+特に後者は、Nim公式も「プロシージャでどうしても実現できない場合にテンプレートを使い、テンプレートでどうしても実現できない場合にマクロを使いなさい」と呼びかけているほど、マクロは可読性を下げます。
+ドキュメントがなければ他のマクロが`virtual_canvas`の宣言を前提に動作していることには気づけないでしょう。今後は、テンプレートに置き換えたり、プロシージャに置き換えることで可読性を上げていきたいと考えています。
+
+Canvas APIにはまだまだ可能性があるような気がしています。WebGL APIなども読んでみて、2Dだけでなく3Dの描画ができるように実装を進めたり、Unityのようなゲーム開発エンジンのように開発を進めても面白いなあと思っています。
+
+![スクリーンショット 2020-10-25 8.50.07.png](./assets/image-01.png)
+
+また、Issueを作成している通り、いろいろなアイディアがあり、それを少しずつ実装している状態です。
+もし、何かBlackvasをよりよくするようなアイディアがあれば、[Issue](https://github.com/momeemt/Blackvas/issues)に書き込んでいただければ大変助かります。
+
+せっかくオープンソースにしているので、新しい開発者が増えるようにドキュメントの整備なども行っていきたいです。
+
+## 最後に
+前回の[単位型ライブラリ](https://qiita.com/momeemt/items/173a7008c2ebcf7dd713)を開発してから、ライブラリを開発することがとても楽しくなりました。
+特に、Web開発にずっと取り組んでいたので、Webに関係のあるライブラリをどんどん作って、Web開発にもNimが参入するようになったら嬉しいなと思います。
+
+開発は主にメタプログラミングが中心で、いつもと考えるステップが（このコードで出力されるコードが〇〇と働くから...のように）一段増えたので混乱することも多くあり、コードも綺麗にはかけませんでしたが、できる限り直していって、正式リリースを目指したいと思います。
+
+駄文ではありましたが、読んでいただきありがとうございました。
+本ライブラリは
+
+https://github.com/momeemt/Blackvas
+
+で公開していますので、よければご覧ください。では！

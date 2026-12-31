@@ -1,0 +1,214 @@
+---
+title: "TypeScript初心者がtype-challengesに挑戦してみた"
+category: Tech
+description: "型パズル難しい"
+tags:
+  - "TypeScript"
+  - "型"
+  - "typeChallenges"
+thumbnail: tab-hoarder
+pubDate: 2020/12/08
+slug: type-challenges
+---
+
+## はじめに
+こんにちは。皆さんは **[type-challenges](https://github.com/type-challenges/type-challenges)** をご存知ですか？
+私は、Web開発に型を最低限付ける程度にしかTypeScriptを使ってきませんでしたが、複雑なデータを示す型を作り出せる開発者に憧れるようになったので、以前Twitterで話題になった「TypeScriptの型を使った問題」に挑戦していきたいと思います。
+
+事前に私がこのパズルを解く前に知っていた型の知識としては、
+
+- 文字型, 文字列型, 整数型, 浮動小数点型, 真偽値型などの基本的な型
+- Array, Objectなどの基本的なデータ構造の型
+- Readonly
+- Union Type
+- Distinct
+
+程度です。
+
+**この記事には type-challenges の解答例、ネタバレが多く含まれています。**
+また、解いている過程をそのまま記事にしたので、TypeScriptの型について明快にまとめた記事でもありません。
+
+## type-challenges
+
+### Hello World
+まず、どのように解くのかを示しているチュートリアルです。
+
+```typescript
+type HelloWorld = any
+```
+
+```typescript
+import { Equal, Expect, NotAny } from '@type-challenges/utils'
+
+type cases = [
+  Expect<NotAny<HelloWorld>>,
+  Expect<Equal<HelloWorld, string>>
+]
+```
+
+`HelloWorld`型は、テストケースを確認すると`any`型ではなく、かつ`HelloWorld`型と`string`型が等しくなければならないとわかります。
+ですので、
+
+```typescript
+type HelloWorld = string
+```
+
+このように変更することでテストケースをパスすることができます。
+
+### Pick&lt;T, K&gt;
+
+> 組み込みの型ユーティリティPick&lt;T, K&gt;を使用せず、TからKのプロパティを抽出する型を実装します。
+> 例えば
+
+```typescript
+interface Todo {
+  title: string
+  description: string
+  completed: boolean
+}
+
+type TodoPreview = MyPick<Todo, 'title' | 'completed'>
+
+const todo: TodoPreview = {
+    title: 'Clean room',
+    completed: false,
+}
+```
+
+そもそも、組み込みの型ユーティリティ`Pick<T, K>`がなんのことだかわかりません。
+コードを見たりすると、`Pick<T, K>`は、`T`型のプロパティ`K`を抽出した型を作り出すようです（そのまま問題文にも書いてありました）。
+
+調べると、**mapped type**が`union`型を分配することができる機能を発見しました。
+
+```typescript
+{[P in keyof T]: X}
+```
+
+これは、`type T = T1 | T2 | T3 | T4 | T5`のような`union`型を、`for in`文のように取り出し、`X`で一つ一つの型に適用し、それを`union`型にした型を作れるようです。
+そこで、
+
+```typescript
+type MyPick<T, K> = {[P in keyof K]: T[P]}
+```
+
+と書くと、`Type 'P' cannot be used to index type 'T'.`と怒られてしまいました。
+`P`プロパティは`T`型のインデックスには使えないよ、ということですが、そもそも`K`は`T`型のプロパティじゃなかったのでしょうか。
+
+調べると、
+
+> そもそも`K`は`T`型のプロパティじゃなかったのでしょうか。
+
+これを明示しなければいけなかったことに気付きます。
+
+```typescript
+type MyPick<T, K extends keyof T> = {[P in K]: T[P]}
+```
+
+とすることで、`K`型は`T`型のプロパティのunion型だと明示できるため、テストケースにパスすることができます。
+
+### Readonly&lt;T&gt;
+
+> 組み込みの型ユーティリティ `Readonly<T>` を使用せず、`T` のすべてのプロパティを読み取り専用にする型を実装します。実装された型のプロパティは再割り当てできません。
+> 例えば
+
+```typescript
+interface Todo {
+  title: string
+  description: string
+}
+
+const todo: MyReadonly<Todo> = {
+  title: "Hey",
+  description: "foobar"
+}
+
+todo.title = "Hello" // Error: cannot reassign a readonly property
+todo.description = "barFoo" // Error: cannot reassign a readonly property
+```
+
+なんとなく、また同じように`T`型のパラメータを分配して`readonly`にすればいいと方針が立ったので実装します。
+
+```typescript
+type MyReadonly<T> = {
+  readonly [P in keyof T]: T[P]
+}
+```
+
+### Tuple to Object
+> タプルを受け取り、その各値のkey/valueを持つオブジェクトの型に変換する型を実装します。
+> 例えば
+
+```typescript
+const tuple = ['tesla', 'model 3', 'model X', 'model Y'] as const
+
+const result: TupleToObject<typeof tuple> // expected { tesla: 'tesla', 'model 3': 'model 3', 'model X': 'model X', 'model Y': 'model Y'}
+```
+
+配列を一つずつ取り出して、keyとvalueにどちらも同じ値を持つオブジェクトを取ればいいのですが、あまり思いつきません。
+
+解答をいろいろ見ると、配列はkeyに自然数をとるオブジェクトと考えることもできるので、
+
+```typescript
+type TupleToObject<T extends readonly any[]> = {
+  [P in T[number]]: P
+}
+```
+
+と書けることが分かりました。
+
+### First of Array
+> 配列 `T` を受け取り、その最初のプロパティの型を返す `First<T>` を実装します。
+> 例えば
+
+```typescript
+type arr1 = ['a', 'b', 'c']
+type arr2 = [3, 2, 1]
+
+type head1 = First<arr1> // expected to be 'a'
+type head2 = First<arr2> // expected to be 3
+```
+
+直感的には、Tuple to Objectで解いたように、`T[number]`を列挙して一番目を返せばいいと考えていました。
+しかし、型定義で具体的な値を用いることはできないようでした。
+ウンウン悩んだ末に、解答を見ました。
+
+```typescript
+type First<T extends any[]> = T extends [infer X, ...infer rest] ? X : never
+```
+
+？？？？？？？？？？？？？？？？
+全く分かりません。
+Lispで`car`と`cdr`を取るような処理がされていそうです。
+
+調べると、`infer`は**型変数**という、型定義内で利用できる一時的な変数と分かりました。
+つまりリストの先頭と残りに分け、`X`が`truthy`であれば`X`を、`falsy`であれば`never`を返すのでしょう。
+
+型だけで（しかも初級編の知識で）ここまで複雑な表現ができることに驚きました。
+
+### Length of Tuple
+
+> タプル `T` を受け取り、そのタプルの長さを返す型 `Length<T>` を実装します。
+> 例えば
+
+```typescript
+type tesla = ['tesla', 'model 3', 'model X', 'model Y']
+type spaceX = ['FALCON 9', 'FALCON HEAVY', 'DRAGON', 'STARSHIP', 'HUMAN SPACEFLIGHT']
+
+type teslaLength = Length<tesla>  // expected 4
+type spaceXLength = Length<spaceX> // expected 5
+```
+
+直感的には、`X`と`rest`に分け、一時的な変数を使いまわして`rest`の`rest`を再帰的に取り続ければ実装できそうです。
+しかし、調べると具体的な値を使いまわしたり、再帰的な型を作ることは難しそうです。
+ウンウン悩んだ末に、解答を見ました（難しい...）
+
+```typescript
+type Length<T extends { length: number }> = T['length']
+```
+なるほど、確かに配列には`length`というプロパティがあり、それを参照すれば一発で取得できます。
+かなり驚きました。
+
+## 終わりに
+TypeScriptを今まで雰囲気で使っていましたが、型をきちんと理解して使えるようになるまではとても膨大な時間がかかりそうに思えました。
+今回取り組んだ問題は全て初級編ですが、ほとんど自力で解くことはできませんでした。
+チャレンジを一度中断して、型についてもう一度勉強してから再チャレンジしてみたいと思います。
