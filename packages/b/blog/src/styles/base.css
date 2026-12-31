@@ -1,0 +1,28 @@
+html {
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 300;
+  background-color: #eee;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  color: #444;
+}
+
+body:has(.articlePage) {
+  overflow-x: clip;
+}
+
+main,
+.homePage {
+  width: 100%;
+}
+
+.homePage {
+  overflow-x: hidden;
+}

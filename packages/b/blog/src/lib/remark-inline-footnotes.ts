@@ -1,14 +1,12 @@
+import type { FootnoteDefinition, FootnoteReference, Nodes, Parents, PhrasingContent, Root, Text } from 'mdast';
+
 const marker = /\[\^\s+/;
 
-function cloneNode(node) {
-  return structuredClone(node);
-}
-
-function textNode(value) {
+function textNode(value: string): Text {
   return { type: 'text', value };
 }
 
-function splitLinkAtClose(node) {
+function splitLinkAtClose(node: PhrasingContent) {
   if (node.type !== 'link' || !Array.isArray(node.children) || node.children.length !== 1) {
     return undefined;
   }
@@ -32,14 +30,14 @@ function splitLinkAtClose(node) {
     return { after };
   }
 
-  const beforeNode = cloneNode(node);
+  const beforeNode = structuredClone(node);
   beforeNode.url = beforeNode.url.split(']')[0];
   beforeNode.children = [textNode(before)];
 
   return { after, beforeNode };
 }
 
-function trimNoteChildren(children) {
+function trimNoteChildren(children: PhrasingContent[]) {
   while (children.length > 0 && children[0].type === 'text') {
     children[0].value = children[0].value.trimStart();
 
@@ -50,21 +48,17 @@ function trimNoteChildren(children) {
     children.shift();
   }
 
-  while (children.length > 0 && children[children.length - 1].type === 'text') {
-    children[children.length - 1].value = children[children.length - 1].value.trimEnd();
-
-    if (children[children.length - 1].value.length > 0) {
-      break;
-    }
-
+  for (let last = children.at(-1); last?.type === 'text'; last = children.at(-1)) {
+    last.value = last.value.trimEnd();
+    if (last.value) break;
     children.pop();
   }
 
   return children;
 }
 
-function findInlineFootnote(children, startIndex, startOffset) {
-  const noteChildren = [];
+function findInlineFootnote(children: PhrasingContent[], startIndex: number, startOffset: number) {
+  const noteChildren: PhrasingContent[] = [];
 
   for (let index = startIndex; index < children.length; index += 1) {
     const child = children[index];
@@ -84,7 +78,7 @@ function findInlineFootnote(children, startIndex, startOffset) {
         };
       }
 
-      noteChildren.push(cloneNode(child));
+      noteChildren.push(structuredClone(child));
       continue;
     }
 
@@ -116,11 +110,11 @@ function findInlineFootnote(children, startIndex, startOffset) {
   return undefined;
 }
 
-function addFootnote(definitions, state, children) {
-  state.count += 1;
+function addFootnote(definitions: FootnoteDefinition[], children: PhrasingContent[]): FootnoteReference {
+  const count = definitions.length + 1;
 
-  const identifier = `inline-${state.count}`;
-  const label = String(state.count);
+  const identifier = `inline-${count}`;
+  const label = String(count);
 
   definitions.push({
     type: 'footnoteDefinition',
@@ -137,22 +131,25 @@ function addFootnote(definitions, state, children) {
   return { type: 'footnoteReference', identifier, label };
 }
 
-function transformChildren(parent, definitions, state) {
-  if (!Array.isArray(parent.children)) {
+function containsText(node: Parents): node is Extract<Parents, { children: PhrasingContent[] }> {
+  return node.children.some(child => child.type === 'text');
+}
+
+function transformChildren(node: Nodes, definitions: FootnoteDefinition[]) {
+  if (!('children' in node) || node.type === 'footnoteDefinition') return;
+
+  // Only phrasing containers can have text children. Keep mixed block containers intact.
+  if (!containsText(node)) {
+    for (const child of node.children) transformChildren(child, definitions);
     return;
   }
 
-  for (let index = 0; index < parent.children.length;) {
-    const child = parent.children[index];
-
-    if (child.type === 'footnoteDefinition') {
-      index += 1;
-      continue;
-    }
-
+  const { children } = node;
+  for (let index = 0; index < children.length;) {
+    const child = children[index];
     if (child.type !== 'text') {
-      transformChildren(child, definitions, state);
-      index += 1;
+      transformChildren(child, definitions);
+      index++;
       continue;
     }
 
@@ -163,7 +160,7 @@ function transformChildren(parent, definitions, state) {
       continue;
     }
 
-    const found = findInlineFootnote(parent.children, index, match.index + match[0].length);
+    const found = findInlineFootnote(children, index, match.index + match[0].length);
 
     if (!found || found.noteChildren.length === 0) {
       index += 1;
@@ -171,28 +168,28 @@ function transformChildren(parent, definitions, state) {
     }
 
     const before = child.value.slice(0, match.index);
-    const replacement = [];
+    const replacement: PhrasingContent[] = [];
 
     if (before) {
       replacement.push(textNode(before));
     }
 
-    replacement.push(addFootnote(definitions, state, found.noteChildren));
+    replacement.push(addFootnote(definitions, found.noteChildren));
 
     if (found.after) {
       replacement.push(textNode(found.after));
     }
 
-    parent.children.splice(index, found.endIndex - index + 1, ...replacement);
+    children.splice(index, found.endIndex - index + 1, ...replacement);
     index += (before ? 2 : 1);
   }
 }
 
 export default function remarkInlineFootnotes() {
-  return (tree) => {
-    const definitions = [];
+  return (tree: Root) => {
+    const definitions: FootnoteDefinition[] = [];
 
-    transformChildren(tree, definitions, { count: 0 });
+    transformChildren(tree, definitions);
     tree.children.push(...definitions);
   };
 }

@@ -1,0 +1,41 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  sections: MarkdownHeading[];
+}
+
+const { sections } = Astro.props;
+---
+
+<nav class="articleContents" aria-label="目次" data-article-contents>
+  <details>
+    <summary class="articleContentsHeading">目次</summary>
+    <ul class="articleContentsList">
+      {sections.map(({ depth, slug, text }) => (
+        <li data-subsection={depth > 2 ? '' : undefined}>
+          <a class="articleContentsLink" href={`#${encodeURIComponent(slug)}`}>{text}</a>
+        </li>
+      ))}
+    </ul>
+  </details>
+</nav>
+
+<script>
+  import { trackArticleContents } from '../lib/article-contents.ts';
+
+  const desktop = matchMedia('(width > 1024px)');
+  document.querySelectorAll('[data-article-contents]').forEach((contents) => {
+    const details = contents.querySelector('details')!;
+    const list = contents.querySelector('.articleContentsList')!;
+    const entries = [...list.querySelectorAll('a')].flatMap((control) => {
+      const heading = document.getElementById(decodeURIComponent(control.hash.slice(1)));
+      return heading ? [{ control, heading }] : [];
+    });
+    const updateCurrent = trackArticleContents(list, () => entries);
+    const syncOpen = () => { details.open = desktop.matches; };
+    details.addEventListener('toggle', updateCurrent);
+    desktop.addEventListener('change', syncOpen);
+    syncOpen();
+  });
+</script>

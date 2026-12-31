@@ -1,0 +1,18 @@
+.siteFooter {
+  margin: 80px 0;
+  color: gray;
+  font-size: 14px;
+  text-align: center;
+}
+
+.siteFooter a {
+  font-size: 14px;
+}
+
+.siteFooter small {
+  margin: 1em 0;
+}
+
+.footerSeparator {
+  margin: 0 0.35em;
+}

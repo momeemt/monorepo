@@ -11,7 +11,7 @@ export type Author = {
   x_id?: string;
 };
 
-const authorList = authors as Author[];
+const authorList: Author[] = authors;
 
 export function findAuthor(id: string) {
   const author = authorList.find((item) => item.id === id);

@@ -4,13 +4,9 @@ import { createRequire } from 'node:module';
 import { createElement } from 'react';
 import satori, { type FontWeight } from 'satori';
 import sharp from 'sharp';
+import type { PostSummary } from './posts';
 
-type OgImageOptions = {
-  category: 'Life' | 'Tech' | 'CS';
-  title: string;
-  description?: string;
-  thumbnail: string;
-};
+type OgImageOptions = Pick<PostSummary, 'category' | 'title' | 'description' | 'thumbnail'>;
 
 const width = 1200;
 const height = 630;
@@ -131,7 +127,7 @@ async function textImage({
   descriptionTop: number;
 }) {
   const fontFamily = 'Noto Sans JP';
-  const fontStyle = 'normal';
+  const fontStyle = 'normal' as const;
   const fonts = [
     {
       name: fontFamily,

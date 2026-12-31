@@ -1,0 +1,40 @@
+.embedFrame,
+.articleContent > iframe[src*="open.spotify.com/embed"] {
+  display: block;
+  width: 100%;
+  margin: 1.5rem 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 12px;
+  background: #f7f7f7;
+}
+
+.embedFrame iframe,
+.articleContent > iframe[src*="open.spotify.com/embed"] {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+}
+
+.youtubeEmbed iframe {
+  aspect-ratio: 16 / 9;
+  min-height: 200px;
+}
+
+.twitterEmbed {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin: 1.5rem 0;
+}
+
+.twitterEmbed .twitter-tweet {
+  margin: 0 auto !important;
+  overflow-wrap: anywhere;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+}

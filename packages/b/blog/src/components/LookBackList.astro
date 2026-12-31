@@ -1,0 +1,22 @@
+---
+import { getVisiblePosts, isLookBackPost } from '../lib/posts';
+
+const posts = (await getVisiblePosts())
+  .filter((post) => isLookBackPost(post.id))
+  .sort((a, b) => b.id.localeCompare(a.id));
+---
+
+<aside aria-label="ふりかえり記事">
+  <p><strong>ふりかえり記事</strong></p>
+  <ul>
+    {posts.map(({ id, data }) => (
+      <li>
+        {id === Astro.params.slug ? (
+          <strong aria-current="page">{data.title}</strong>
+        ) : (
+          <a href={`/posts/${id}/`}>{data.title}</a>
+        )}
+      </li>
+    ))}
+  </ul>
+</aside>
