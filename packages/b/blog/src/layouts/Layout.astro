@@ -30,7 +30,8 @@ const {
   type = 'website',
   authorName
 } = Astro.props;
-const imageUrl = new URL(image, Astro.site ?? Astro.url).href;
+// Astro.url follows the dev server locally and the configured site in static builds.
+const imageUrl = new URL(image, Astro.url).href;
 const rssUrl = new URL('/rss.xml', Astro.site ?? Astro.url).href;
 ---
 

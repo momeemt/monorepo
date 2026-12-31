@@ -23,7 +23,9 @@ export const GET: APIRoute<{ post: Post }> = async ({ props }) => {
 
   return new Response(new Uint8Array(image), {
     headers: {
-      'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400',
+      'Cache-Control': import.meta.env.DEV
+        ? 'no-store'
+        : 'public, max-age=3600, stale-while-revalidate=86400',
       'Content-Type': 'image/png'
     }
   });
