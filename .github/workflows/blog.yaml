@@ -26,6 +26,8 @@ concurrency:
   group: blog-pages-${{ github.ref }}
   cancel-in-progress: true
 env:
+  # Re-enable once the Attic endpoint is reachable from GitHub runners.
+  ATTIC_ENABLED: "false"
   BLOG_PAGES_PROJECT_NAME: blog-momee-mt-2026
   BLOG_PRODUCTION_BRANCH: develop
   BLOG_PRODUCTION_SITE: https://blog.momee.mt
@@ -41,8 +43,7 @@ jobs:
           persist-credentials: false
       - uses: cachix/install-nix-action@8aa03977d8d733052d78f4e008a241fd1dbf36b3 # v31.10.6
       - name: Setup Attic cache
-        if: >-
-          github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        if: env.ATTIC_ENABLED == 'true'
         uses: ryanccn/attic-action@5635a15ef0c5462194ffbd05d1daeddc74625c3a # v0.5.0
         with:
           endpoint: ${{ secrets.ATTIC_ENDPOINT }}

@@ -7,6 +7,9 @@ on:
   pull_request:
     branches:
       - '**'
+env:
+  # Re-enable once the Attic endpoint is reachable from GitHub runners.
+  ATTIC_ENABLED: "false"
 jobs:
   flake-check:
     permissions:
@@ -19,7 +22,8 @@ jobs:
       - uses: cachix/install-nix-action@8aa03977d8d733052d78f4e008a241fd1dbf36b3 # v31.10.6
       - name: Setup Attic cache
         if: >-
-          github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+          env.ATTIC_ENABLED == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name
+          == github.repository)
         uses: ryanccn/attic-action@5635a15ef0c5462194ffbd05d1daeddc74625c3a # v0.5.0
         with:
           endpoint: ${{ secrets.ATTIC_ENDPOINT }}
@@ -62,8 +66,10 @@ jobs:
           persist-credentials: false
       - uses: cachix/install-nix-action@8aa03977d8d733052d78f4e008a241fd1dbf36b3 # v31.10.6
       - name: Setup Attic cache
+        id: attic
         if: >-
-          github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+          env.ATTIC_ENABLED == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name
+          == github.repository)
         uses: ryanccn/attic-action@5635a15ef0c5462194ffbd05d1daeddc74625c3a # v0.5.0
         with:
           endpoint: ${{ secrets.ATTIC_ENDPOINT }}
@@ -95,8 +101,7 @@ jobs:
           rm -rf ~/.config/sops/age
           sudo rm -rf /run/secrets* /run/user/*/secrets* 2>/dev/null || true
       - name: Push build outputs to Attic
-        if: >-
-          success() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        if: success() && steps.attic.outcome == 'success'
         env:
           ATTIC_CACHE: ${{ secrets.ATTIC_CACHE }}
           ATTIC_PUSH_JOBS: ${{ matrix.attic_push_jobs }}
