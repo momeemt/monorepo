@@ -1,0 +1,71 @@
+.linkPreview {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(32.5%, 15rem);
+  margin: 1.25rem 0;
+  overflow: hidden;
+  border: 1px solid #444;
+  border-radius: 8px;
+  background: #242424;
+  color: #efefef;
+  font-size: clamp(12px, 3vw, 14px);
+  font-weight: 400;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  transition: background-color .15s ease;
+}
+
+.linkPreview:hover, .linkPreview:focus-visible {
+  background: #343434;
+}
+
+.linkPreviewBody {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: clamp(12px, 4vw, 20px);
+  gap: .55em;
+}
+
+.linkPreviewBody:has(+ img) {
+  grid-column-end: 2;
+  min-height: 5.5em;
+}
+
+.linkPreviewTitle, .linkPreviewDescription {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.linkPreviewTitle {
+  font-weight: 700;
+  font-size: 1.13em;
+  word-break: break-all;
+}
+
+.linkPreviewDescription {
+  color: #bbb;
+}
+
+.linkPreviewDomain {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.articleContent .linkPreview img {
+  position: absolute;
+  grid-column: 2 / 3;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  background: #fff;
+}

@@ -7,9 +7,12 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "edit": "node --experimental-strip-types editor/server.ts",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check": "astro check",
+    "test": "node --experimental-strip-types --test editor/*.test.ts"
   },
   "dependencies": {
     "@astrojs/mdx": "^5.0.6",
@@ -27,5 +30,21 @@
     "satori": "^0.26.0",
     "sharp": "^0.34.5",
     "shiki": "^4.1.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.10",
+    "@types/hast": "^3.0.5",
+    "@types/mdast": "^4.0.4",
+    "@types/node": "^24.19.5",
+    "@types/unist": "^3.0.3",
+    "@types/youtube": "^0.3.0",
+    "mdast-util-mdx-jsx": "^3.2.2",
+    "typescript": "~5.9.3",
+    "vfile": "^6.0.4"
+  },
+  "overrides": {
+    "@astrojs/check": {
+      "@astrojs/language-server": "2.16.16"
+    }
   }
 }

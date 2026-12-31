@@ -1,6 +1,9 @@
 ---
-import { getCollection, render } from 'astro:content';
-import { ArticleTags, PostHeader, SiteFooter } from '../../components/Blog';
+import { render } from 'astro:content';
+import ArticleContents from '../../components/ArticleContents.astro';
+import { ArticleAuthor } from '../../components/ArticleAuthor';
+import { ArticleTags, PostHeader } from '../../components/ArticleHeader';
+import { SiteFooter } from '../../components/SiteFooter';
 import {
   EmbedFrame,
   SpotifyAlbum,
@@ -8,6 +11,7 @@ import {
   SpotifyPlaylist,
   SpotifyTrack
 } from '../../components/Embeds';
+import LookBackList from '../../components/LookBackList.astro';
 import {
   Corollary,
   Definition,
@@ -18,9 +22,12 @@ import {
 } from '../../components/TheoremBox';
 import Layout from '../../layouts/Layout.astro';
 import { findAuthor } from '../../lib/authors';
+import { getVisiblePosts, type Post } from '../../lib/posts';
+
+interface Props { post: Post }
 
 export async function getStaticPaths() {
-  const posts = await getCollection('posts');
+  const posts = await getVisiblePosts();
 
   return posts.map((post) => ({
     params: { slug: post.id },
@@ -29,7 +36,8 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+const sections = headings.filter(({ depth, slug }) => (depth === 2 || depth === 3) && slug !== 'footnote-label');
 const title = `${post.data.title} - blog.momee.mt`;
 const author = findAuthor(post.data.author);
 const ogImage = `/og/${post.id}.png`;
@@ -45,11 +53,15 @@ const ogImage = `/og/${post.id}.png`;
 >
   <div class="articlePage">
     <PostHeader
+      draft={post.collection === 'draft'}
       title={post.data.title}
       description={post.data.description}
       pubDate={post.data.pubDate.toISOString()}
-      author={author}
     />
+    <aside class="articleSidebar" aria-label="記事情報">
+      <ArticleAuthor author={author} />
+      {sections.length > 1 && <ArticleContents sections={sections} />}
+    </aside>
     <article class="articleContent">
       <ArticleTags tags={post.data.tags ?? []} />
       <Content
@@ -58,6 +70,7 @@ const ogImage = `/og/${post.id}.png`;
           Definition,
           EmbedFrame,
           Lemma,
+          LookBackList,
           Proof,
           Proposition,
           SpotifyAlbum,
@@ -67,6 +80,9 @@ const ogImage = `/og/${post.id}.png`;
           Theorem
         }}
       />
+      <footer class="articleFooter" aria-label="著者情報">
+        <ArticleAuthor author={author} inFooter />
+      </footer>
     </article>
     <SiteFooter article />
   </div>

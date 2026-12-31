@@ -1,0 +1,103 @@
+.articleContents {
+  color: #222;
+}
+
+.articleContentsHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding: 12px 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+summary.articleContentsHeading {
+  list-style: none;
+  cursor: pointer;
+}
+
+summary.articleContentsHeading::-webkit-details-marker {
+  display: none;
+}
+
+summary.articleContentsHeading::after {
+  width: 6px;
+  height: 6px;
+  margin-inline-end: 4px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+  content: '';
+}
+
+details[open] > summary.articleContentsHeading::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.articleContentsList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.articleContentsList > li {
+  margin-inline-start: 5px;
+  border-inline-start: 1px solid #ddd;
+}
+
+.articleContentsLink {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  box-sizing: border-box;
+  padding: var(--article-contents-row-padding, 6px) 9px;
+  padding-inline-start: 14px;
+  border: 0;
+  border-radius: 0 4px 4px 0;
+  background: transparent;
+  color: #555;
+  font: 400 13px/1.6 "Noto Sans JP", sans-serif;
+  text-align: start;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.articleContentsLink::before {
+  position: absolute;
+  inset-block-start: calc(var(--article-contents-row-padding, 6px) + .8em);
+  inset-inline-start: -1px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #aaa;
+  transform: translate(-50%, -50%);
+  content: '';
+}
+
+.articleContentsList [data-subsection] > .articleContentsLink {
+  padding-inline-start: 24px;
+}
+
+.articleContentsList [data-subsection] > .articleContentsLink::before {
+  width: 4px;
+  height: 4px;
+}
+
+.articleContentsLink[aria-current] {
+  color: #111;
+  font-weight: 700;
+}
+
+.articleContentsLink[aria-current]::before {
+  background: #222;
+  outline: 2px solid #e0e0e0;
+}
+
+.articleContents :focus-visible {
+  outline: 2px solid #333;
+  outline-offset: -2px;
+}

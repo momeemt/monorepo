@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>記事を編集</title>
+    <link rel="stylesheet" href="/edit/main.css">
+    <script type="module" src="/edit/main.js"></script>
+  </head>
+  <body>
+    <div class="workspace">
+      <header id="tools">
+        <div class="actions">
+          <div class="draft-label">
+            <i data-lucide="feather"></i>
+            <span id="publication">記事</span>
+            <select id="draft" aria-label="記事を選ぶ" hidden></select>
+          </div>
+          <button id="outline" aria-label="目次" title="目次" aria-controls="editor-contents">
+            <i data-lucide="list-tree"></i><span>目次</span>
+          </button>
+          <span id="status" role="status">読み込み中</span>
+          <button id="preview" aria-label="プレビュー" title="プレビュー" disabled>
+            <i data-lucide="eye"></i><span>プレビュー</span>
+          </button>
+          <button id="save" class="primary" disabled>保存</button>
+          <button id="back" class="primary" hidden><i data-lucide="pencil"></i>編集に戻る</button>
+        </div>
+        <div class="format" role="group" aria-label="本文の書式">
+          <div class="formats">
+            <button data-command="undo" title="元に戻す" aria-label="元に戻す"><i data-lucide="undo-2"></i></button>
+            <button data-command="redo" title="やり直す" aria-label="やり直す"><i data-lucide="redo-2"></i></button>
+            <div class="divider"></div>
+            <label class="styles">
+              <select id="block" aria-label="段落の種類">
+                <option value="0">本文</option>
+                <option value="2">見出し 2</option>
+                <option value="3">見出し 3</option>
+                <option value="4">見出し 4</option>
+                <option value="1">見出し 1</option>
+                <option value="5">見出し 5</option>
+                <option value="6">見出し 6</option>
+              </select>
+              <i data-lucide="chevron-down"></i>
+            </label>
+            <div class="divider"></div>
+            <button data-command="strong" title="太字" aria-label="太字"><i data-lucide="bold"></i></button>
+            <button data-command="em" title="斜体" aria-label="斜体"><i data-lucide="italic"></i></button>
+            <button id="link" title="リンク" aria-label="リンク"><i data-lucide="link-2"></i></button>
+            <button id="footnote" title="脚注" aria-label="脚注" aria-haspopup="dialog" aria-controls="footnote-dialog"><i data-lucide="superscript"></i></button>
+            <button data-command="strike" title="取り消し線" aria-label="取り消し線"><i data-lucide="strikethrough"></i></button>
+            <button data-command="code" title="コード" aria-label="コード"><i data-lucide="code"></i></button>
+            <div class="divider"></div>
+            <button data-command="bullet_list" title="箇条書き" aria-label="箇条書き"><i data-lucide="list"></i></button>
+            <button data-command="ordered_list" title="番号付きリスト" aria-label="番号付きリスト"><i data-lucide="list-ordered"></i></button>
+            <button data-command="blockquote" title="引用" aria-label="引用"><i data-lucide="quote"></i></button>
+          </div>
+          <button id="remove-photo" aria-label="画像を削除" title="画像を削除" hidden>
+            <i data-lucide="trash-2"></i>
+          </button>
+          <button id="photo" aria-label="画像を追加" title="画像を追加">
+            <i data-lucide="image-plus"></i><span>画像</span>
+          </button>
+          <input type="file" id="images" accept="image/*" multiple hidden>
+        </div>
+        <div id="notice" role="alert" hidden></div>
+      </header>
+      <main id="paper" hidden></main>
+      <iframe title="記事のプレビュー" id="reader" hidden></iframe>
+    </div>
+    <template id="contents">
+      <nav id="editor-contents" class="articleContents editorContents" aria-label="目次">
+        <button type="button" id="reorder" aria-haspopup="dialog" aria-controls="reorder-dialog">並べ替え</button>
+        <details>
+          <summary class="articleContentsHeading">目次</summary>
+          <ul class="articleContentsList"></ul>
+        </details>
+      </nav>
+    </template>
+    <dialog id="reorder-dialog" aria-labelledby="reorder-title" aria-describedby="reorder-help">
+      <div class="dialog-head">
+        <h2 id="reorder-title">目次の並べ替え</h2>
+        <button type="button" aria-label="閉じる" data-close><i data-lucide="x"></i></button>
+      </div>
+      <p id="reorder-help">ドラッグまたは上下のボタンで、本文と配下の見出しをまとめて移動できます。</p>
+      <ol id="sections"></ol>
+      <div class="dialog-actions">
+        <button type="button" data-close>キャンセル</button>
+        <button type="button" id="apply-order" class="primary" disabled>適用</button>
+      </div>
+    </dialog>
+    <dialog id="hyperlink">
+      <form>
+        <div class="dialog-head">
+          <h2>リンク</h2>
+          <button type="button" aria-label="閉じる" data-close><i data-lucide="x"></i></button>
+        </div>
+        <label>表示するテキスト<input id="label" type="text"></label>
+        <label>URL<input id="url" type="text" inputmode="url" placeholder="https://" required autocapitalize="off"></label>
+        <div class="dialog-actions">
+          <button id="unlink" type="button">リンクを解除</button>
+          <button type="submit" class="primary">適用</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="footnote-dialog" aria-labelledby="footnote-title">
+      <form>
+        <div class="dialog-head">
+          <h2 id="footnote-title">脚注</h2>
+          <button type="button" aria-label="閉じる" data-close><i data-lucide="x"></i></button>
+        </div>
+        <label>本文（Markdown 可）<textarea id="footnote-body" rows="5" required></textarea></label>
+        <div class="dialog-actions">
+          <button id="remove-footnote" type="button" hidden>脚注を削除</button>
+          <button id="apply-footnote" type="submit" class="primary">適用</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

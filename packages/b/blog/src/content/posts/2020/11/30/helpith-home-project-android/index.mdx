@@ -1,0 +1,298 @@
+---
+title: "家庭基礎の課題で友人とAndroidアプリを作った話"
+category: Tech
+description: "ホームプロジェクトでアプリ開発をする"
+tags:
+  - "Android"
+  - "Kotlin"
+  - "Rails"
+thumbnail: cat-meeting
+pubDate: 2020/11/30
+slug: helpith-home-project-android
+---
+
+## はじめに
+こんにちは。高校2年の樅山（[@momeemt](https://www.twitter.com/momeemt)）です。
+
+通っている高校の家庭基礎で「**ホームプロジェクト**」という課題を出されました。
+私たちは「母親(や、父親)に負担がかからないような家事の分担が定着しないこと」を問題点と考え、家族で**たのしく家事を取り組む**ことのできる、**Androidアプリ 「Helpith」**を開発しました。
+
+ホームプロジェクトとは、各自の生活の中から課題を見つけ、家庭科で学んだ知識や技術を生かして、課題解決を目指す学習活動のことです。
+See（課題発見・テーマ設定）、Plan（実践計画）、Do（実践活動）、See（評価・反省）の過程を踏んで、家庭的な取り組みを行います。
+
+また、高校生の家庭クラブ活動を推進している全国組織であるところの「全国高等学校家庭クラブ連盟(ＦＨＪ)」が昭和50年からホームプロジェクトコンクールを主催しており、優れた研究成果を残したプロジェクトは表彰されています。
+興味があれば、[第40回 過去の審査結果](https://kateikurabu-renmei.jp/contest_home_project/contest40.html) をご覧ください。
+
+今回は、課題発見から開発、反省点までを振り返り、家庭の問題をITで解決することについてまとめる、という趣旨の記事になります。
+
+Helpithのソースコードについては、[GitHub](https://github.com/co-carbon-monoxide)にて公開されています。なにぶん、2人ともAndroidアプリ開発は初めての経験ですから、至らない点などがありましたらぜひ**Pull Requestをお待ちしております**。
+
+### See（課題発見・テーマ設定）
+私たちは、「母親(や、父親)に負担がかからないような家事の分担が定着しないこと」を問題点だと考えました。
+そこで、家事を家族で分担して、役割を決め、負担減少に繋げることにしました。
+
+古典的な方法では、**紙に仕事を分担して管理する** などがありますが、**臨時の変更に弱く**、モチベーションが続きにくいです。
+最近はスマートフォンの普及率はますます高くなり、総務省の[情報通信白書](https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r01/html/nd232110.html)によれば、2018年度の世帯のスマートフォン保有率は**79.2%**であることから、分担しやすい家事分担のためのTODOリストを作ることで、問題を解決することにしました。
+
+なお、Androidアプリケーションにした理由は友人の保有PCがWindowsであることや、プログラミング初心者の友人にFlutterやReact Nativeの環境構築をしてもらうことは難易度が高いと判断したためです。
+
+### Plan (実践計画)
+このホームプロジェクトの計画としては、2段階に分けることができます。
+
+1. **アプリケーション開発**
+    1. 家庭内で家事を管理しやすいようなアプリケーションを開発する。
+    2. Android OSのアプリケーションをKotlinで、そのAPIサーバーとしてRuby on Railsを利用する。
+    3. 期間が短いので、機能面を絞る。例えば Weekly評価 のような機能が案として出たが、時間的余裕がなかったため今後の課題とした。
+1. **実際に利用する**
+    1. 家族に協力を仰ぎ、家庭内で3日間利用する。
+    2. その際の、家事をすることへの意識の変化や家庭にITを導入することの課題について考える。
+
+全くのプログラミング初心者の友人には、
+
+- **Kotlin**を勉強すること
+- UI開発 (XML)
+- **画面のデザイン・仕様について組み立てる**こと
+
+を割り振り、私は
+
+- APIサーバーを開発すること
+- 友人にKotlinを教えること
+- 画面以外のフロントエンド
+
+を担当しました。
+また、友人と何度か話し合い、画面モックを作ってくれたので、
+
+![LINE_capture_620482593.817259.JPG](./assets/image-01.jpg)
+
+仕様が大方決まりました。
+また、友人は学校の行事幹部で多忙だったため、先に私がAPIサーバーを開発し、その後一緒にアプリを作っていくということを決めました。
+
+### Do (実践活動)
+
+#### 現状調査
+私の家では、
+
+- 父 -&gt; 洗濯・お風呂洗い
+- 母 -&gt; 料理・洗濯・食器洗い・洗濯物の取り入れ・掃除
+- 妹 -&gt; 料理・洗濯物の取り入れ・（掃除）
+- 私 -&gt; 食器洗い・お風呂洗い・（掃除）
+
+のように家事を分配しています。実際には、父や私、妹が家事をサボることによって母への負担が大きいと言えるでしょう。
+
+また、世間的には、総務省統計局の社会生活基本調査によれば、平成18年、夫婦のみの世帯において、妻が家事に費やす時間は**3時間3分**であるのに対し、夫が家事に費やす時間はわずか **25分** でした。
+仕事時間と家事の時間を加えると妻と夫の時間はほぼ同等になりますが、それを理由に男性や子供があまり家事に参加しないことが伺えます。
+
+#### APIサーバーを作る
+以前、Ruby on Railsを用いて何度かアプリケーションやAPIサーバーを作ったことがあったので、今回も**簡単**に**ある程度の**サーバーが作ることができると考え、選択しました。
+コードは全て [GitHub](https://github.com/co-carbon-monoxide/Helpith-Backend) で公開しています。
+また、時間的都合上、テストなどはすべて省きました（しかし、あとでこれが弊害に繋がります）。
+
+##### Model
+
+家族（Family）、家事（HouseWork）、リスト（List）、ユーザー（User）の4つで管理しました。
+元々、ユーザーはアプリ利用者に対して1つ割り当てて、家族を作成するか参加する、のような仕様にする予定だったのですが、フロントエンドの実装を考えると提出に明らかに間に合わないと思ったので今後の課題としました。
+
+```ruby
+
+Family:
+  name: string
+  created_at: datetime
+  updated_at: datetime 
+
+HouseWork:
+  name: string
+  time: integer
+  list_id: integer
+  user_id: integer
+  done: boolean
+  created_at: datetime
+  updated_at: datetime 
+
+List:
+  name: string
+  date: datetime
+  family_id: integer
+  created_at: datetime
+  updated_at: datetime 
+
+User:
+  name: string
+  # email: string
+  # password_digest: string
+  family_id: integer
+  created_at: datetime
+  updated_at: datetime 
+```
+
+##### Controller
+簡単なアプリなので、ほとんどscaffoldで生成したものしか使っていません。
+ただし、APIサーバーでは往々にしてフロントエンドでJSONを操作するよりも、元から必要なデータのみを返すメソッドを書いておくほうが楽なようなので、Rails一枚岩のアプリケーションでは書かないようなメソッドもたくさん生やしたのが少し印象的でした。
+
+##### 驚いたこと: Zeitwerk::NameError
+Rails6では **Zeitwerk** というオートロードが新しく採用されており、クラス名とRouterの大文字小文字が厳格に区別されるようになったようです。
+主に利用していたのはRails5で、今まで全く考えずに通っていたので、丁寧にプログラムを作っていくことの重要性を再確認しました（確かに、大文字小文字がよく区別されずに通ってしまうのは気持ち悪いですね）。
+[このコミット](https://github.com/co-carbon-monoxide/Helpith-Backend/tree/7455d5f1f76076f6c67ce0bd3539359c243c7a10) で修正しています。
+
+#### Herokuにデプロイする
+簡単で良いですね。省略します。
+
+#### 友人にKotlinを教える
+友人はプログラミングを全く触ったことがないので、いったん学校で [Kotlin本](https://www.amazon.co.jp/Kotlin%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%88%E3%83%96%E3%83%83%E3%82%AF-%E6%96%B0%E3%81%97%E3%81%84Android%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0-%E9%95%B7%E6%BE%A4-%E5%A4%AA%E9%83%8E/dp/4865940391) を投げて昼休みに講義をやったりしました。
+変数や関数、クラスなどの概念をざっと教えると、なんとなく理解していそうな顔をしていました。私が最初にとてもやさしいJavaプログラミングの本を読んだとき、全く理解できなかった覚えがあるので、賢いのだなと思いました。
+その後、AtCoderの問題を解いてもらったり、Zoomである問題について取り組んでもらったりしました。
+自力でFizzBuzzを書いて、**1から100までの素数を列挙する**などもできるようになったので、1週間でこれならもう十分かなと思い、実際にAndroidアプリを書いていくことにしました。
+
+#### フロントエンドを作る
+私もきちんと一つのアプリを作ることは初めてだったので、見切り発車したけど大丈夫だろうかという気持ちでいっぱいでした。
+
+##### 友人に新しいActivityの作り方を教える
+画面、というよりActivityメインで作って欲しいと思ったので、Activityの作り方を教えました。
+XMLファイルを作って、それをManifestに書いてAndroidに読み込ませていくということを言って、一通り新しく画面を作っていくことについて講義しました。
+また、友人は下のコードの理由がすべて気になるらしく、**AppCompatActivityの定義**や**継承**、import元のプログラムが**どういう意図で書かれているか**などを遡って調べながら教えました。そこまで理由をきちんと突き詰める初心者プログラマの人はあまり見たことがないので、向いているのにな、と思いました。
+本筋とはずれますが、自分に余裕があるときに、**ブラックボックスをブラックボックスのままにしないこと**はとても大切だと思います。
+
+```kotlin
+package monoxide.carbon.Helpith
+
+import android.os.Bundle
+import android.widget.Button
+import androidx.appcompat.app.AppCompatActivity
+
+class EvaluationActivity : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_evaluation)
+    }
+} 
+```
+
+#### API通信を書く
+しかし、また友人は忙しくなったので、残りは私が書くことにしました。
+当初は **AsyncTask** を継承してAPI通信を書いていたのですが、やっていられなくなり、[**Fuel**](https://github.com/kittinunf/fuel) というHTTP通信ライブラリを使うことにしました。
+
+以下はFuelを利用したAPI通信のための基底クラスです。
+APIで通信するモデル用のデータ型とコントローラー名を与えて継承させると、`listsAPI.index()`のように簡単に書けるので、とても捗りました。
+ずっとJavaScriptでJSONを **しあわせ** に扱ってきたので、JSONの扱いが本当にしんどかったです。
+
+```kotlin
+open class HelpithAPI<T : Any?>(val controllerName: String, classObject: Class<T>) {
+    private val moshi: Moshi = Moshi.Builder().add(KotlinJsonAdapterFactory()).build()
+    private val requestAdapter: JsonAdapter<T> = moshi.adapter(classObject)
+    private val header: HashMap<String, String> = hashMapOf("Content-Type" to "application/json")
+
+    fun index (): String? {
+        val (_, _, result) = Fuel.get(getCompleteUrl(controllerName))
+            .responseString()
+        return when(result) {
+            is Result.Failure -> {
+                val ex = result.getException()
+                ex.printStackTrace()
+                null
+            }
+            is Result.Success -> {
+                result.get()
+            }
+        }
+    }
+
+    fun show (id: Int): String? {
+        val (_, _, result) = Fuel.get(getCompleteUrl("$controllerName/$id"))
+            .responseString()
+        println(getCompleteUrl("$controllerName/$id"))
+        return when(result) {
+            is Result.Failure -> {
+                val ex = result.getException()
+                ex.printStackTrace()
+                null
+            }
+            is Result.Success -> {
+                val res = result.get()
+                result.get()
+            }
+        }
+    }
+
+    fun create (apiRequest: T): String? {
+        val (_, _, result) = Fuel.post(getCompleteUrl(controllerName))
+            .header(header)
+            .body(requestAdapter.toJson(apiRequest))
+            .responseString()
+        return when (result) {
+            is Result.Failure -> {
+                val ex = result.getException()
+                ex.printStackTrace()
+                null
+            }
+            is Result.Success -> {
+                result.get()
+            }
+        }
+    }
+
+    fun delete (id: Int): String? {
+        val (_, _, result) = Fuel.delete(getCompleteUrl("$controllerName/$id"))
+            .responseString()
+        println(getCompleteUrl("$controllerName/$id"))
+        return when(result) {
+            is Result.Failure -> {
+                val ex = result.getException()
+                ex.printStackTrace()
+                null
+            }
+            is Result.Success -> {
+                val res = result.get()
+                result.get()
+            }
+        }
+    }
+}
+```
+
+#### 最終的に...
+![画像](./assets/image-02.png)
+![画像](./assets/image-03.png)
+![画像](./assets/image-04.png)
+
+簡素ですが要件を満たすようなアプリを完成させることができました。
+
+家には、KitKatがインストールされたKindle Fireしかなく、泣く泣くAPIレベルを下げて家族で使ってみることにしました。
+
+### See (評価・反省)
+![what (1).png](./assets/image-05.png)
+*△ 家庭内で使われている様子のHelpith*
+
+今まで可視化できなかった、**誰がどんな家事に取り組んでいるのか**が可視化され、誰かに依存しないよう、もっと誰かを手伝おう、というような空気感が少しだけ生まれたと思います。
+友人の言うように、**Weekly 評価** などを設けてもっと家事を頑張っている人が報われるような仕組みを作ることで、自然と個人個人が家事に費やす時間も増えていくかもしれません。
+
+私たちの家族では、今までの家事に費やした時間は平均
+
+- 母 ... 3時間程度 -&gt; 2時間32分 
+- 父 ... 15分 -&gt; 30分
+- 妹 ... 40分 -&gt; 1時間20分
+- 私 ... 20分 -&gt; 42分
+
+と、まずまずの成果ではありますが各自が決められた家事にきちんと取り組み、目標であった負担を減らすことに少しだけ貢献できたと言えます。 
+
+反省として、2点挙げられます。
+まず、アプリケーションの質が低いことです。普段から取り組んでいる家事は自動で登録されたり、それこそ表彰プログラムや分析して改善点を挙げるなど、もっと家族が面白いと思って取り組めるような開発をすればよかったと思います。これは今後の課題として改善していきます。
+また、多くのユーザーにとって**機能面**よりも**デザイン面**で使うかどうかを評価する傾向にある気がします。より多くの人に自然に使ってもらうには、デフォルトそのままのアプリでは受け入れられないでしょう。
+
+次に、労力の割には成果が少なかったことです。この時代、いろいろなものにIT、プログラミング、陳腐な表現ですがAIなどが取り入れられる中、家事にも組み合わせて負担を減らしたいと思いました。しかし、Androidアプリケーションが最善の策だったのでしょうか。
+もう少し現状分析をして、例えば**賞味期限アラートを出してくれるIoT開発**など、他にもいろいろな案を検討するべきだったかもしれません。（これは私にとって難易度が高く、できないのですが）
+簡単に言ってしまえばこのアプリは**ただのToDoリスト**なので、もっと家事に寄り添える機能を優先的に作っていくべきだったかもしれません。
+
+## 全体を通しての感想
+私もAndroidアプリケーションの開発はほとんど初めて（数年前に一度電卓を作っただけ）で調べながらでしたし、友人はプログラミングもやったことがなかったので、簡素なアプリでしたが**とてもとても労力がかかりました**。
+特に複雑な事情がなければ、厳格な締め切りがある開発にやったことのない技術を使うのはやめた方がいいと思います。（突然ビルドが通らなくなったり、Android端末をパソコンが認識しなくなった時、狷介な私は気が狂って**そのまま虎になるかと**思いました。）
+
+## 最後に
+学校の課題や行事などでIT技術を取り入れることは中学生の頃からの夢でもありました。
+しかし、コロナウイルスパンデミックによって多くの行事は取りやめ、もしくは縮小化され、現高校2年の行事幹部や実行委員の方々は辛い思いをしたと思います。
+私も、何か少しでもそういう、自分の得意なことをやってみたかったので家庭科の課題で友達を誘って勝手にやってみましたが、意外と充実した2週間を過ごすことができました。
+たかが家庭科の課題、と思うかもしれませんが、そういう小さなことでもやりたいことをぶつけられる環境は見逃しているだけでいろいろありそうです。
+無茶な提案に乗って、KotlinやAndroidアプリ開発を勉強してくれた友人に感謝しています。
+
+---
+
+間違った内容などのご指摘がありましたら、ぜひ編集リクエストをお願い致します。
+諸事情あり、コメントを頂いてもすぐに編集できない可能性があります。申し訳ありません。

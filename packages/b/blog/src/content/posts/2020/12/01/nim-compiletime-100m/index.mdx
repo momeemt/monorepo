@@ -1,0 +1,123 @@
+---
+title: "Nimでコンパイル時に10^8回以上の計算をさせたい"
+category: Tech
+description: "コンパイル時計算で大量の計算を実行しよう！"
+tags:
+  - "Nim"
+  - "コンパイル時計算"
+thumbnail: workout-quitter
+pubDate: 2020/12/01
+slug: nim-compiletime-100m
+---
+
+## はじめに
+こんにちは。今回は、ある程度の計算回数の制限があるコンパイル時計算について、10^8回を超えるような大量の計算をさせる方法について紹介します。
+
+### お断り
+本記事の方法では競技プログラミングで悪い計算量のアルゴリズムを不当に通すことはできないと思います。
+
+## コンパイル時計算量の上限を設定する
+`const`に対して代入する操作や、メタプログラミング （`template`、`macro`）、型操作（`typetraits`モジュールや`concept`など）はコンパイル時に計算されます。
+NimはNimScriptというサブセットを動かすために仮想マシン（VM）を持っており、そこでコンパイル時計算が行われるため、コンパイル時にプロシージャ（関数）などの言語機能を呼び出すことができます。
+そこで、与えた数値の大きさの配列を生成するプロシージャをコンパイル時に呼び出してみます。
+
+```nim
+proc numseq(n: int): seq[int] =
+  result = @[1]
+  for i in 1..n:
+    result.add result[i-1] + i
+
+const ans = numseq(100000000)
+```
+
+しかし、VM上で計算できる回数には制限があります。
+
+```bash
+Error: interpretation requires too many iterations;
+if you are sure this is not a bug in your code,
+compile with`--maxLoopIterationsVM:number` (current value: 10000000)
+```
+
+私のパソコンでは`10000000`（`10^7`）回が上限のようで、**少なくとも** `10^8`回の計算を要求するコードはコンパイルできませんでした。しかし標準エラー出力にあるように、`--maxLoopIterationsVM`スイッチを用いて上限を設定してあげると、さらに計算させることができそうです。
+
+```bash
+nim cpp -d:release --opt:speed --multimethods:on --checks:off 
+--maxLoopIterationsVM:10000000000 /Users/momiyama/Desktop/compiletime.nim
+```
+
+そこで、上限を`10^10`回にしてコンパイルしてみることにしました。すると、
+
+```bash
+CC: stdlib_system.nim
+CC: compiletime.nim
+Hint:  [Link]
+Hint: 22162 lines; 214.291s; 17.053GiB peakmem; Release build; proj: /Users/momiyama/Desktop/compiletime.nim; out: /Users/momiyama/Desktop/compiletime [SuccessX]
+```
+
+214秒もの時間をかけてコンパイルが成功しました。
+
+```nim
+proc numseq(n: int): seq[int] =
+  result = @[1]
+  for i in 1..n:
+    result.add result[i-1] + i
+
+var ans = numseq(100000000)
+```
+
+比較対象に、実行時に計算されるコードを同じ条件でコンパイルすると、
+
+```bash
+CC: stdlib_system.nim
+CC: runtime.nim
+Hint:  [Link]
+Hint: 22162 lines; 1.713s; 20.652MiB peakmem; Release build; proj: /Users/momiyama/Desktop/runtime.nim; out: /Users/momiyama/Desktop/runtime [SuccessX]
+```
+
+コンパイルにかかった時間は1.7秒でした。
+
+### 速度比較
+コンパイル時計算をすることで、実行時の計算量は`O(n)`から`O(1)`になります。
+`time`コマンドを用いて測定すると、一目瞭然です。
+
+```bash
+1.50s user 0.88s system 97% cpu 2.432 total
+```
+
+```bash
+0.00s user 0.00s system 1% cpu 0.320 total
+```
+
+| | コンパイル時計算 | 実行時計算 |
+| --- | --- | --- |
+| コンパイル(s) | 214.291 | 1.713 |
+| 実行時(s) | **0.320** | 2.432 |
+| 合計(s) | 214.611 | 4.145 |
+
+コンパイル時計算のコンパイルに異常な時間がかかるのは、VMにおける計算速度が遅いためだと考えられます。
+
+```nim
+proc numseq(n: int): seq[int] =
+  result = @[1]
+  for i in 1..n:
+    result.add result[i-1] + i
+
+var ans = numseq(10000000)
+```
+
+```bash
+3.47s user 0.65s system 95% cpu 4.331 total
+```
+
+NimScript上で配列生成を`10^7`回で実行すると、4.3秒かかりますが、これは
+
+```bash
+Hint:  [Link]
+Hint: 22162 lines; 5.818s; 1.847GiB peakmem; Release build; proj: /Users/momiyama/Desktop/compiletime.nim; out: /Users/momiyama/Desktop/compiletime [SuccessX]
+```
+
+コンパイル時に`10^7`回計算させた場合のコンパイル時間とほぼ同等です。
+
+## 終わりに
+
+何度も何度も使うような計算で、なお計算量が改善できない場合には上限を引き上げることでコンパイル時にさらに計算させることができます。プラグマなどからコマンドラインスイッチを制御できるとより使い勝手が良いなと感じました。

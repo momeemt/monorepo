@@ -1,0 +1,224 @@
+.siteTitle {
+  margin: 80px 0 0;
+  border: none;
+  text-align: center;
+  word-break: auto-phrase;
+}
+
+.siteDescription {
+  max-width: calc(100% - 40px);
+  margin: 0 auto;
+  color: gray;
+  font-size: 14px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  word-break: auto-phrase;
+  line-height: 1.4;
+}
+
+.siteDescription[data-comment-pending] {
+  visibility: hidden;
+}
+
+.sectionDivider {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(calc(100vw - 64px), 1240px);
+  margin: 36px auto 20px;
+  color: gray;
+}
+
+.sectionDivider::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  margin: auto;
+  border-bottom: 2px solid gray;
+  content: "";
+}
+
+.sectionDividerLabel {
+  position: relative;
+  z-index: 1;
+  padding: 0 20px;
+  background: #eee;
+  font-size: 18px;
+}
+
+.sectionDividerLabel i {
+  margin-right: 8px;
+}
+
+.postList {
+  width: min(calc(100vw - 64px), 1240px);
+  margin: 0 auto;
+}
+
+.postGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.homePage[data-view="list"] .postList {
+  width: min(calc(100vw - 64px), 760px);
+}
+
+.viewSwitcher {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  width: min(calc(100vw - 64px), 1240px);
+  margin: 0 auto 20px;
+}
+
+.viewSwitcher button {
+  min-width: 72px;
+  padding: 6px 14px;
+  border: 1px solid #cfcfcf;
+  border-radius: 999px;
+  background: transparent;
+  color: gray;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.viewSwitcher button.active {
+  border-color: gray;
+  background: white;
+  color: #444;
+}
+
+.postCard {
+  width: 100%;
+  height: 320px;
+  margin: 0 0 24px;
+  transition: 0.8s;
+}
+
+.postCard:hover {
+  box-shadow: 10px 10px 30px 0 rgba(105, 105, 105, 0.3);
+}
+
+.postCard a {
+  display: inline-block;
+  width: 100%;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.postCard .postBody {
+  position: absolute;
+  top: 45%;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 20px 20px 58px;
+}
+
+.postCard .postBody h2 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  margin: 0;
+  padding: 0;
+  color: black;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 140%;
+}
+
+.postCard .postDescription {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  margin: 8px 0 0;
+  padding: 0;
+  color: gray;
+  font-size: small;
+  line-height: 140%;
+}
+
+.postCard .postDate {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  margin: 0;
+  padding: 0;
+  color: gray;
+  font-size: small;
+  text-align: right;
+}
+
+.postRows {
+  display: grid;
+  margin-top: 40px;
+  border-top: 1px solid #d6d6d6;
+}
+
+.postRow {
+  overflow: hidden;
+  border-bottom: 1px solid #d6d6d6;
+  transition: 0.8s;
+  background: white;
+  padding: 0 20px;
+}
+
+.postRow a {
+  display: block;
+  padding: 22px 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.postRow h2 {
+  margin: 8px 0 0;
+  padding: 0;
+  color: #222;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.postRow .postDescription {
+  margin: 6px 0 0;
+  color: gray;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.postRowMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0px 10px;
+  margin: 0;
+  color: gray;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.postRowMeta span,
+.postRowMeta time {
+  font-size: inherit;
+}
+
+.postRowCategory.tech {
+  color: #d88723;
+}
+
+.postRowCategory.life {
+  color: #7fa01f;
+}
+
+.postRowCategory.cs {
+  color: #1687a7;
+}

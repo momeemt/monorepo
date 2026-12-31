@@ -1,10 +1,10 @@
 import type { APIRoute } from 'astro';
-import { getCollection } from 'astro:content';
 import { generateOgImage } from '../../lib/og';
+import { getVisiblePosts, type Post } from '../../lib/posts';
 import { thumbnailPath } from '../../lib/thumbnails';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('posts');
+  const posts = await getVisiblePosts();
 
   return posts.map((post) => ({
     params: { slug: post.id },
@@ -12,7 +12,7 @@ export async function getStaticPaths() {
   }));
 }
 
-export const GET: APIRoute = async ({ props }) => {
+export const GET: APIRoute<{ post: Post }> = async ({ props }) => {
   const { post } = props;
   const image = await generateOgImage({
     category: post.data.category,
@@ -21,9 +21,11 @@ export const GET: APIRoute = async ({ props }) => {
     thumbnail: thumbnailPath(post.data.thumbnail, post.id)
   });
 
-  return new Response(image, {
+  return new Response(new Uint8Array(image), {
     headers: {
-      'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400',
+      'Cache-Control': import.meta.env.DEV
+        ? 'no-store'
+        : 'public, max-age=3600, stale-while-revalidate=86400',
       'Content-Type': 'image/png'
     }
   });

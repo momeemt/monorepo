@@ -7,7 +7,7 @@
   src = lib.fileset.toSource {
     root = ./.;
     fileset = lib.fileset.unions [
-      ./astro.config.mjs
+      ./astro.config.ts
       ./package-lock.json
       ./package.json
       ./public
@@ -22,10 +22,11 @@ in
 
     inherit src;
 
-    npmDepsHash = "sha256-Oi1pYNwy8ADvKzIy9EJv0GTFcBSzinMVi8Tt2xnIGHM=";
+    npmDepsHash = "sha256-sieiF2hslJepVXMinJQrCK7QYap3xxDOpxQ+bqYY32k=";
     nodejs = pkgs.nodejs_24;
 
     BLOG_SITE = lib.removeSuffix "/" site;
+    BLOG_LINK_PREVIEWS_OFFLINE = "1";
 
     npmBuildScript = "build";
 
